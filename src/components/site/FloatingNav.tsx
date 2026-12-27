@@ -247,6 +247,15 @@ function MenuOverlay({ onClose }: { onClose: () => void }) {
                   </li>
                 );
               })}
+              <li className="menu-item" style={stagger(n++)}>
+                <Link
+                  to="/septic"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-md text-[17px] font-medium text-ink transition-colors hover:text-muted-foreground"
+                >
+                  Septic (US)
+                </Link>
+              </li>
             </ul>
           </nav>
           <div className="flex flex-col gap-5 md:border-l md:border-border md:pl-10">

@@ -169,6 +169,11 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link to="/septic" className={linkCls}>
+                  Septic (US)
+                </Link>
+              </li>
+              <li>
                 <Link to="/industries" className={`${linkCls} font-medium text-ink`}>
                   All industries
                 </Link>

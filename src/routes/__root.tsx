@@ -141,7 +141,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname!=='/deck'&&!sessionStorage.getItem('incodet_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch(e){}`,
+            __html: `try{if(location.pathname!=='/deck'&&location.pathname!=='/septic'&&!location.pathname.startsWith('/septic/')&&!sessionStorage.getItem('incodet_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch(e){}`,
           }}
         />
         <HeadContent />
@@ -167,12 +167,14 @@ function RootComponent() {
   const isAdmin = pathname.startsWith("/admin");
   const isPortalApp = pathname.startsWith("/portal/");
   const isDeck = pathname === "/deck";
+  const isSeptic = pathname === "/septic" || pathname.startsWith("/septic/");
+  const hideSiteChrome = isDeck || isSeptic;
 
   useEffect(() => {
-    if (isDeck) {
+    if (hideSiteChrome) {
       document.documentElement.classList.remove("intro-pending");
     }
-  }, [isDeck]);
+  }, [hideSiteChrome]);
 
   useEffect(() => {
     try {
@@ -190,8 +192,8 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {!isDeck && <IntroPreloader />}
-      {!isDeck && <SmoothScroll />}
+      {!hideSiteChrome && <IntroPreloader />}
+      {!hideSiteChrome && <SmoothScroll />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a
         href="#main"
@@ -199,19 +201,19 @@ function RootComponent() {
       >
         Skip to content
       </a>
-      {!isAdmin && !isDeck && <TopBar />}
+      {!isAdmin && !hideSiteChrome && <TopBar />}
       <main id="main" suppressHydrationWarning>
         <Outlet />
       </main>
-      {!isAdmin && !isDeck && <Footer />}
-      {!isAdmin && !isPortalApp && !isDeck && (
+      {!isAdmin && !hideSiteChrome && <Footer />}
+      {!isAdmin && !isPortalApp && !hideSiteChrome && (
         <>
           <FloatingNav />
           <ChatWidget />
         </>
       )}
       <Toaster position="top-center" />
-      {!isAdmin && !isDeck && <CookieConsent />}
+      {!isAdmin && !hideSiteChrome && <CookieConsent />}
     </QueryClientProvider>
   );
 }
