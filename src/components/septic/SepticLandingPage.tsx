@@ -28,6 +28,8 @@ import { Logo } from "@/components/site/Logo";
 import { Card, PillBadge, Reveal, Section, SectionHeading } from "@/components/site/primitives";
 import {
   SEPTIC_CONFIG,
+  firstClients,
+  websiteTrial,
   getDemoCallHref,
   isDemoCallDirectPhone,
   septicCompareRows,
@@ -41,7 +43,6 @@ import { site } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { OfferUrgencyBar } from "./OfferUrgencyBar";
 import { OwnerPhoneMockup } from "./OwnerPhoneMockup";
-import { useFoundingOfferCountdown } from "./useFoundingOfferCountdown";
 
 const painIcons = {
   "on-a-job": Wrench,
@@ -64,12 +65,6 @@ export function SepticLandingPage() {
     septicDemoScenarios[0]?.id ?? "backup-night",
   );
   const [heroImgFailed, setHeroImgFailed] = useState(false);
-
-  const countdown = useFoundingOfferCountdown();
-  const offerExpired = countdown.expired;
-  const activeAgentPrice = offerExpired
-    ? SEPTIC_CONFIG.agentListMonthly
-    : SEPTIC_CONFIG.agentFoundingMonthly;
 
   const pricingRef = useRef<HTMLDivElement>(null);
   const pricingTracked = useRef(false);
@@ -99,7 +94,7 @@ export function SepticLandingPage() {
         if (entry?.isIntersecting && !pricingTracked.current) {
           pricingTracked.current = true;
           trackSepticEvent("pricing_view", {
-            spots_left: SEPTIC_CONFIG.foundingSpotsLeft,
+            offer_limit: SEPTIC_CONFIG.foundingSpotsTotal,
           });
           observer.disconnect();
         }
@@ -115,11 +110,13 @@ export function SepticLandingPage() {
   const activeScenario =
     septicDemoScenarios.find((s) => s.id === activeScenarioId) ?? septicDemoScenarios[0]!;
 
-  const activeBarPct = Math.round((activeAgentPrice / SEPTIC_CONFIG.avgPumpOutJob) * 100);
+  const activeBarPct = Math.round(
+    (SEPTIC_CONFIG.agentFoundingMonthly / SEPTIC_CONFIG.avgPumpOutJob) * 100,
+  );
 
   return (
     <div id="top" className="min-h-screen overflow-x-clip bg-background pb-24 text-body md:pb-0">
-      {/* 1. Sticky Header + Live Urgency Countdown Bar */}
+      {/* 1. Sticky header and website offer */}
       <div className="sticky top-0 z-50">
         <header
           data-theme={scrolled ? "light" : "dark"}
@@ -214,7 +211,7 @@ export function SepticLandingPage() {
           )}
         </header>
 
-        <OfferUrgencyBar {...countdown} />
+        <OfferUrgencyBar />
       </div>
 
       {/* 2. Hero — Big bright unbranded truck on right, headline left, both CTAs above fold */}
@@ -375,10 +372,10 @@ export function SepticLandingPage() {
                 <div>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="text-[16px] font-medium text-ink">
-                      {offerExpired ? "Wyatt Agent / month" : "Wyatt Agent (founding) / month"}
+                      Wyatt per month · {firstClients}
                     </span>
                     <span className="text-[32px] leading-none font-medium tracking-tight text-ink tabular-nums">
-                      ${activeAgentPrice}
+                      ${SEPTIC_CONFIG.agentFoundingMonthly}
                     </span>
                   </div>
                   <div className="mt-3 h-4 w-full overflow-hidden rounded-full bg-bg-soft">
@@ -511,13 +508,11 @@ export function SepticLandingPage() {
         </div>
       </Section>
 
-      {/* 8. Simplified 3-Card Pricing (crystal-clear bundle math, care fee, & waiver vs founding spots) */}
-      <Section id="pricing" theme="light">
+      {/* 8. Pricing */}
+      <Section id="pricing" theme="light" className="scroll-mt-24 md:scroll-mt-12">
         <div ref={pricingRef}>
           <SectionHeading title="Simple, transparent pricing">
-            {offerExpired
-              ? "Regular monthly pricing — no contract, cancel anytime."
-              : `${SEPTIC_CONFIG.foundingSpotsLeft} of ${SEPTIC_CONFIG.foundingSpotsTotal} founding spots lock $${SEPTIC_CONFIG.agentFoundingMonthly}/mo · First ${SEPTIC_CONFIG.pilotWaiverSpots} qualified pilots also get setup waived.`}
+            {websiteTrial} All prices are in USD.
           </SectionHeading>
 
           <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
@@ -526,15 +521,18 @@ export function SepticLandingPage() {
               <article className="flex h-full flex-col rounded-card border border-border bg-bg-soft p-7 md:p-8">
                 <h3 className="type-h3">Website</h3>
                 <p className="mt-8 text-[44px] leading-none font-medium tracking-tight text-ink tabular-nums">
-                  ${SEPTIC_CONFIG.websiteStandard}
+                  ${SEPTIC_CONFIG.websiteFounding}
+                  <span className="ml-2 type-small text-muted-foreground">one time</span>
                 </p>
-                <p className="mt-2 type-small text-muted-foreground">one-time standard</p>
+                <p className="mt-2 type-small text-muted-foreground">
+                  {firstClients} · Regular ${SEPTIC_CONFIG.websiteStandard}
+                </p>
                 <ul className="mt-8 flex flex-1 flex-col gap-3">
-                  <PricingItem>Launch template ${SEPTIC_CONFIG.websiteTemplate}</PricingItem>
-                  <PricingItem>
-                    Care ${SEPTIC_CONFIG.websiteCareMonthly}/mo optional (extra, not included)
-                  </PricingItem>
                   <PricingItem>You own your website and domain</PricingItem>
+                  <PricingItem>One free month of Wyatt with setup included</PricingItem>
+                  <PricingItem>
+                    Optional website care for ${SEPTIC_CONFIG.websiteCareMonthly}/mo
+                  </PricingItem>
                 </ul>
                 <PillLink
                   to="/booking"
@@ -551,39 +549,19 @@ export function SepticLandingPage() {
             {/* Card 2: Wyatt Agent */}
             <Reveal delay={80}>
               <article className="flex h-full flex-col rounded-card border border-border bg-bg-soft p-7 md:p-8">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="type-h3">Wyatt Agent</h3>
-                  {!offerExpired && (
-                    <span className="rounded-full bg-mint px-3 py-1 type-small font-medium text-mint-ink tabular-nums">
-                      {SEPTIC_CONFIG.foundingSpotsLeft} of {SEPTIC_CONFIG.foundingSpotsTotal} left
-                    </span>
-                  )}
-                </div>
-                <div className="mt-8 flex flex-wrap items-baseline gap-2.5">
-                  <span className="text-[44px] leading-none font-medium tracking-tight text-ink tabular-nums">
-                    ${activeAgentPrice}
-                  </span>
-                  <span className="type-small text-muted-foreground">/mo</span>
-                  {!offerExpired && (
-                    <span
-                      suppressHydrationWarning
-                      className="text-[18px] text-muted-foreground line-through tabular-nums"
-                    >
-                      was ${SEPTIC_CONFIG.agentListMonthly}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 type-small text-muted-foreground" suppressHydrationWarning>
-                  {offerExpired ? "standard monthly" : "founding rate"}
+                <h3 className="type-h3">Wyatt Agent</h3>
+                <p className="mt-8 text-[44px] leading-none font-medium tracking-tight text-ink tabular-nums">
+                  ${SEPTIC_CONFIG.agentFoundingMonthly}
+                  <span className="ml-2 type-small text-muted-foreground">/mo</span>
+                </p>
+                <p className="mt-2 type-small text-muted-foreground">
+                  {firstClients} · Regular ${SEPTIC_CONFIG.agentListMonthly}/mo
                 </p>
                 <ul className="mt-8 flex flex-1 flex-col gap-3">
-                  <PricingItem>{SEPTIC_CONFIG.includedMinutes} minutes included</PricingItem>
+                  <PricingItem>24/7 call answering and website chat</PricingItem>
+                  <PricingItem>{SEPTIC_CONFIG.includedMinutes} call minutes per month</PricingItem>
                   <PricingItem>
-                    Setup ${SEPTIC_CONFIG.setupExisting} existing line (or $
-                    {SEPTIC_CONFIG.setupWithWebsite} with our website)
-                  </PricingItem>
-                  <PricingItem>
-                    Setup waived for first {SEPTIC_CONFIG.pilotWaiverSpots} qualified pilots
+                    ${SEPTIC_CONFIG.setupExisting} one-time setup without a website purchase
                   </PricingItem>
                 </ul>
                 <PillLink
@@ -592,7 +570,7 @@ export function SepticLandingPage() {
                   onClick={() => trackSepticEvent("book_click", { location: "pricing_agent" })}
                   className="mt-8 w-full"
                 >
-                  {offerExpired ? "Book 12-min walkthrough" : "Claim founding spot"}
+                  Book 12-min walkthrough
                 </PillLink>
               </article>
             </Reveal>
@@ -603,41 +581,26 @@ export function SepticLandingPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="type-h3 text-on-dark">Website + Wyatt</h3>
                   <span className="rounded-full bg-mint px-3 py-1 type-small font-medium text-mint-ink">
-                    Best value
+                    First month free
                   </span>
                 </div>
-                <div className="mt-8 flex flex-wrap items-baseline gap-2">
-                  <span className="text-[44px] leading-none font-medium tracking-tight text-on-dark tabular-nums">
-                    ${SEPTIC_CONFIG.bundleOneTimeStandard}
-                  </span>
-                  <span className="type-small text-on-dark-muted">one-time</span>
-                </div>
-                <p className="mt-1.5 type-small text-on-dark-muted tabular-nums">
-                  ${SEPTIC_CONFIG.websiteStandard} website + ${SEPTIC_CONFIG.setupWithWebsite} setup
+                <p className="mt-8 text-[44px] leading-none font-medium tracking-tight text-on-dark tabular-nums">
+                  ${SEPTIC_CONFIG.websiteFounding}
+                  <span className="ml-2 type-small text-on-dark-muted">one time</span>
                 </p>
-                <p
-                  suppressHydrationWarning
-                  className="mt-3 type-small font-medium text-on-dark tabular-nums"
-                >
-                  then ${activeAgentPrice}/mo{offerExpired ? "" : " founding"}
-                  {!offerExpired && (
-                    <span className="ml-2 font-normal text-on-dark-muted line-through">
-                      was ${SEPTIC_CONFIG.agentListMonthly}
-                    </span>
-                  )}
+                <p className="mt-2 type-small">
+                  {firstClients} · Regular ${SEPTIC_CONFIG.websiteStandard}
                 </p>
-                <ul className="mt-7 flex flex-1 flex-col gap-3">
-                  <PricingItem dark>Custom septic website + web chat</PricingItem>
+                <ul className="mt-8 flex flex-1 flex-col gap-3">
                   <PricingItem dark>
-                    24/7 Wyatt voice ({SEPTIC_CONFIG.includedMinutes} min/mo)
+                    ${SEPTIC_CONFIG.setupWithWebsite} setup and one free month of Wyatt
                   </PricingItem>
                   <PricingItem dark>
-                    First {SEPTIC_CONFIG.pilotWaiverSpots} qualified pilots: $
-                    {SEPTIC_CONFIG.setupWithWebsite} setup waived
+                    Keep Wyatt for ${SEPTIC_CONFIG.agentFoundingMonthly}/mo for the first{" "}
+                    {SEPTIC_CONFIG.foundingSpotsTotal} clients, or ${SEPTIC_CONFIG.agentListMonthly}
+                    /mo at the regular rate
                   </PricingItem>
-                  <PricingItem dark>
-                    Website care +${SEPTIC_CONFIG.websiteCareMonthly}/mo optional (extra)
-                  </PricingItem>
+                  <PricingItem dark>Keep your website even if you cancel Wyatt</PricingItem>
                 </ul>
                 <PillLink
                   to="/booking"
@@ -655,7 +618,7 @@ export function SepticLandingPage() {
           <p className="mt-6 text-center type-small text-muted-foreground tabular-nums">
             Overage ${SEPTIC_CONFIG.overagePerMinute.toFixed(2)}/min · SMS alerts +$
             {SEPTIC_CONFIG.smsAlertsMonthly}/mo · Care +${SEPTIC_CONFIG.websiteCareMonthly}/mo
-            optional · {SEPTIC_CONFIG.pilotDays}-day overflow pilot · No contract, cancel anytime.
+            optional · No contract, cancel anytime.
           </p>
         </div>
       </Section>
@@ -695,9 +658,7 @@ export function SepticLandingPage() {
                     <td className="p-5 text-[15px] text-body">{row.diy}</td>
                     <td className="p-5 text-[15px] text-body">{row.human}</td>
                     <td className="bg-bg-soft p-5 text-[15px] font-medium text-ink">
-                      {row.feature === "Price" && offerExpired
-                        ? `$${SEPTIC_CONFIG.agentListMonthly}/mo`
-                        : row.incodet}
+                      {row.incodet}
                     </td>
                   </tr>
                 ))}
@@ -717,11 +678,7 @@ export function SepticLandingPage() {
                     <dt className="text-[12px] font-medium text-mint-ink uppercase">
                       Incodet managed
                     </dt>
-                    <dd className="mt-0.5 font-medium text-ink">
-                      {row.feature === "Price" && offerExpired
-                        ? `$${SEPTIC_CONFIG.agentListMonthly}/mo`
-                        : row.incodet}
-                    </dd>
+                    <dd className="mt-0.5 font-medium text-ink">{row.incodet}</dd>
                   </div>
                   <div className="py-2.5">
                     <dt className="text-[12px] text-muted-foreground">DIY AI</dt>
@@ -793,12 +750,9 @@ export function SepticLandingPage() {
 
         <div className="container-site relative z-10 max-w-4xl py-20 text-center md:py-28">
           <Reveal>
-            {!offerExpired && (
-              <span className="inline-flex items-center rounded-full bg-mint px-4 py-1.5 type-small font-medium text-mint-ink tabular-nums">
-                {SEPTIC_CONFIG.offerLabel} · {SEPTIC_CONFIG.foundingSpotsLeft} of{" "}
-                {SEPTIC_CONFIG.foundingSpotsTotal} left
-              </span>
-            )}
+            <span className="inline-flex rounded-full bg-mint px-4 py-1.5 type-small font-medium text-mint-ink">
+              One free month of Wyatt with every website
+            </span>
             <h2 className="type-h2 mt-6 text-on-dark">
               Bring your service ZIP to a{" "}
               <span className="font-accent font-normal italic">12-minute walkthrough</span>
@@ -840,7 +794,7 @@ export function SepticLandingPage() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock aria-hidden className="size-4 text-on-dark" />
-                {SEPTIC_CONFIG.pilotDays}-day overflow pilot
+                No agent setup fee with a website
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Headphones aria-hidden className="size-4 text-on-dark" />

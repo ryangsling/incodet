@@ -17,6 +17,7 @@ import { Route as CustomSoftwareRouteImport } from './routes/custom-software'
 import { Route as DeckRouteImport } from './routes/deck'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SepticRouteImport } from './routes/septic'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StyleguideRouteImport } from './routes/styleguide'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -91,6 +92,11 @@ const PricingRoute = PricingRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SepticRoute = SepticRouteImport.update({
+  id: '/septic',
+  path: '/septic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -293,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/deck': typeof DeckRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/septic': typeof SepticRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/terms': typeof TermsRoute
@@ -338,6 +345,7 @@ export interface FileRoutesByTo {
   '/deck': typeof DeckRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/septic': typeof SepticRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/terms': typeof TermsRoute
@@ -384,6 +392,7 @@ export interface FileRoutesById {
   '/deck': typeof DeckRoute
   '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
+  '/septic': typeof SepticRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/styleguide': typeof StyleguideRoute
   '/terms': typeof TermsRoute
@@ -431,6 +440,7 @@ export interface FileRouteTypes {
     | '/deck'
     | '/pricing'
     | '/privacy'
+    | '/septic'
     | '/sitemap.xml'
     | '/styleguide'
     | '/terms'
@@ -476,6 +486,7 @@ export interface FileRouteTypes {
     | '/deck'
     | '/pricing'
     | '/privacy'
+    | '/septic'
     | '/sitemap.xml'
     | '/styleguide'
     | '/terms'
@@ -521,6 +532,7 @@ export interface FileRouteTypes {
     | '/deck'
     | '/pricing'
     | '/privacy'
+    | '/septic'
     | '/sitemap.xml'
     | '/styleguide'
     | '/terms'
@@ -568,6 +580,7 @@ export interface RootRouteChildren {
   DeckRoute: typeof DeckRoute
   PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
+  SepticRoute: typeof SepticRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StyleguideRoute: typeof StyleguideRoute
   TermsRoute: typeof TermsRoute
@@ -654,6 +667,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/septic': {
+      id: '/septic'
+      path: '/septic'
+      fullPath: '/septic'
+      preLoaderRoute: typeof SepticRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -954,6 +974,7 @@ const rootRouteChildren: RootRouteChildren = {
   DeckRoute: DeckRoute,
   PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
+  SepticRoute: SepticRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StyleguideRoute: StyleguideRoute,
   TermsRoute: TermsRoute,

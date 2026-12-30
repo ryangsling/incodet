@@ -3,7 +3,6 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   SEPTIC_CONFIG,
-  getOfferCountdown,
   septicCompareRows,
   septicDemoScenarios,
   septicFaqs,
@@ -16,51 +15,30 @@ import { plans } from "@/content/plans";
 
 const readRepoFile = (relPath: string) => readFileSync(resolve(process.cwd(), relPath), "utf8");
 
-describe("/septic landing page config, countdown, and content rules", () => {
-  it("preserves exact pricing, bundle, and New Year Founding Offer settings", () => {
-    expect(SEPTIC_CONFIG.agentListMonthly).toBe(199);
-    expect(SEPTIC_CONFIG.agentFoundingMonthly).toBe(149);
-    expect(SEPTIC_CONFIG.foundingSpotsTotal).toBe(10);
-    expect(SEPTIC_CONFIG.foundingSpotsLeft).toBe(6);
-    expect(SEPTIC_CONFIG.offerEndsIso).toBe("2027-01-01T00:00:00-06:00");
-    expect(SEPTIC_CONFIG.bundleOneTimeStandard).toBe(598);
-    expect(SEPTIC_CONFIG.foundingLockMonths).toBe(12);
-    expect(SEPTIC_CONFIG.includedMinutes).toBe(300);
-    expect(SEPTIC_CONFIG.overagePerMinute).toBe(0.35);
-    expect(SEPTIC_CONFIG.setupExisting).toBe(149);
-    expect(SEPTIC_CONFIG.setupWithWebsite).toBe(99);
-    expect(SEPTIC_CONFIG.pilotWaiverSpots).toBe(5);
-    expect(SEPTIC_CONFIG.websiteStandard).toBe(499);
-    expect(SEPTIC_CONFIG.websiteTemplate).toBe(399);
-    expect(SEPTIC_CONFIG.websiteCareMonthly).toBe(49);
-    expect(SEPTIC_CONFIG.smsAlertsMonthly).toBe(19);
-    expect(SEPTIC_CONFIG.pilotDays).toBe(14);
-    expect(SEPTIC_CONFIG.avgPumpOutJob).toBe(423);
-    expect(SEPTIC_CONFIG.demoUrl).toBe("https://septic.incodet.com");
-  });
-
-  it("computes countdown accurately before and after Jan 1, 2027 US Central", () => {
-    const target = Date.parse("2027-01-01T00:00:00-06:00");
-    const active = getOfferCountdown(target - (2 * 86400 + 3 * 3600 + 4 * 60 + 5) * 1000);
-    expect(active).toEqual({
-      expired: false,
-      days: 2,
-      hours: 3,
-      minutes: 4,
-      seconds: 5,
+describe("/septic landing page pricing and content rules", () => {
+  it("shows both rates, waived website setup and the full trial", () => {
+    expect(SEPTIC_CONFIG).toMatchObject({
+      foundingSpotsTotal: 3,
+      websiteFounding: 299,
+      websiteStandard: 399,
+      agentFoundingMonthly: 149,
+      agentListMonthly: 199,
+      setupExisting: 149,
+      setupWithWebsite: 0,
+      includedMinutes: 300,
+      overagePerMinute: 0.35,
+      websiteCareMonthly: 49,
+      smsAlertsMonthly: 19,
+      avgPumpOutJob: 423,
+      demoUrl: "https://septic.incodet.com",
     });
-
-    const atExpiry = getOfferCountdown(target);
-    expect(atExpiry).toEqual({
-      expired: true,
-      days: 0,
-      hours: 0,
-      minutes: 0,
-      seconds: 0,
-    });
-
-    const afterExpiry = getOfferCountdown(target + 60_000);
-    expect(afterExpiry.expired).toBe(true);
+    const trial = septicFaqs.find(({ question }) => question.includes("free month"));
+    expect(trial?.answer).toContain("one month free");
+    expect(trial?.answer).toContain("$149");
+    expect(trial?.answer).toContain("$199");
+    expect(septicCompareRows.find((row) => row.feature === "Price")?.incodet).toBe(
+      "$149/mo for the first 3 clients, then $199/mo for new clients",
+    );
   });
 
   it("includes all required sections, owner sample, demo scenarios, comparison rows, and FAQs", () => {
@@ -75,7 +53,7 @@ describe("/septic landing page config, countdown, and content rules", () => {
       "Support",
       "Price",
     ]);
-    expect(septicFaqs).toHaveLength(9);
+    expect(septicFaqs).toHaveLength(10);
     expect(septicOwnerSample.alertLine).toBe(
       "URGENT BACKUP, Dana Whitlock, 817-555-0142, 123 Oak Rd Boerne TX, sewage in shower, today 9am requested",
     );
@@ -85,7 +63,6 @@ describe("/septic landing page config, countdown, and content rules", () => {
     const combined = [
       readRepoFile("src/config/septic.ts"),
       readRepoFile("src/components/septic/OfferUrgencyBar.tsx"),
-      readRepoFile("src/components/septic/useFoundingOfferCountdown.ts"),
       readRepoFile("src/components/septic/OwnerPhoneMockup.tsx"),
       readRepoFile("src/components/septic/SepticLandingPage.tsx"),
       readRepoFile("src/routes/septic.tsx"),
@@ -101,11 +78,11 @@ describe("/septic landing page config, countdown, and content rules", () => {
     expect(combined).not.toContain("--d --h");
     expect(combined).toContain("One saved pump-out a month pays for the agent twice.");
     expect(combined).toContain("Backing up at 2am?");
-    expect(combined).toContain("Offer ended");
-    expect(combined).toContain("New Year Founding Offer");
+    expect(combined).not.toMatch(/Offer ended|spots left|\$598|\$499/);
+    expect(combined).toContain("First month free");
     expect(combined).toContain("septic_hero_bright_right");
     expect(combined).toContain("septic_owner_phone_clean");
-    expect(combined).toContain("optional (extra");
+    expect(combined).toContain("Optional website care");
   });
 
   it("dispatches custom analytics events safely", () => {

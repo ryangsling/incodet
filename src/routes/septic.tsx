@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SepticLandingPage } from "@/components/septic/SepticLandingPage";
-import { SEPTIC_CONFIG, septicFaqs } from "@/config/septic";
+import { SEPTIC_CONFIG, firstClients, septicFaqs, websiteTrial } from "@/config/septic";
 import { site } from "@/config/site";
 import { breadcrumbLd, faqLd, jsonLd, seoHead } from "@/lib/seo";
 
@@ -12,35 +12,35 @@ const septicServiceLd = () =>
   jsonLd({
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Wyatt — Septic Answering Service + Website",
+    name: "Wyatt Septic Answering Service + Website",
     serviceType: "AI Phone Receptionist and Website for Septic Companies",
     description,
     url: `${site.siteUrl}/septic`,
     provider: { "@id": `${site.siteUrl}/#organization` },
     areaServed: { "@type": "Country", name: "United States" },
-    offers: [
-      {
-        "@type": "Offer",
-        name: "Wyatt Agent + Chatbot (Founding 10)",
-        price: String(SEPTIC_CONFIG.agentFoundingMonthly),
-        priceCurrency: "USD",
-        description: `Locked ${SEPTIC_CONFIG.foundingLockMonths} months in exchange for review and short case study. ${SEPTIC_CONFIG.includedMinutes} minutes/month included, overage $${SEPTIC_CONFIG.overagePerMinute.toFixed(2)}/min.`,
-      },
-      {
-        "@type": "Offer",
-        name: "Wyatt Agent + Chatbot (List)",
-        price: String(SEPTIC_CONFIG.agentListMonthly),
-        priceCurrency: "USD",
-        description: `${SEPTIC_CONFIG.includedMinutes} minutes/month included, overage $${SEPTIC_CONFIG.overagePerMinute.toFixed(2)}/min. No contract.`,
-      },
-      {
-        "@type": "Offer",
-        name: "Septic Service Website",
-        price: String(SEPTIC_CONFIG.websiteStandard),
-        priceCurrency: "USD",
-        description: `Standard website ($${SEPTIC_CONFIG.websiteTemplate} launch template). Optional care plan $${SEPTIC_CONFIG.websiteCareMonthly}/month.`,
-      },
-    ],
+    offers: [true, false].flatMap((introductory) => {
+      const tier = introductory ? firstClients : "Regular";
+      const website = introductory ? SEPTIC_CONFIG.websiteFounding : SEPTIC_CONFIG.websiteStandard;
+      const agent = introductory
+        ? SEPTIC_CONFIG.agentFoundingMonthly
+        : SEPTIC_CONFIG.agentListMonthly;
+      return [
+        {
+          "@type": "Offer",
+          name: `Septic service website (${tier})`,
+          price: String(website),
+          priceCurrency: "USD",
+          description: `One-time website purchase. ${websiteTrial} Continue for $${agent}/month if you choose. Optional care costs $${SEPTIC_CONFIG.websiteCareMonthly}/month.`,
+        },
+        {
+          "@type": "Offer",
+          name: `Wyatt Agent + Chatbot per month (${tier})`,
+          price: String(agent),
+          priceCurrency: "USD",
+          description: `$${SEPTIC_CONFIG.setupExisting} one-time setup without a website purchase. Includes ${SEPTIC_CONFIG.includedMinutes} minutes/month with additional minutes at $${SEPTIC_CONFIG.overagePerMinute.toFixed(2)} each.`,
+        },
+      ];
+    }),
   });
 
 export const Route = createFileRoute("/septic")({

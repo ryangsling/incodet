@@ -3,10 +3,6 @@ import type { FaqItem } from "@/content/faq";
 export type SepticEventName =
   "demo_click" | "call_click" | "book_click" | "pricing_view" | "faq_open";
 
-/**
- * Editable configuration for the /septic landing page.
- * Update foundingSpotsLeft, offerEndsIso, demoPhone, or bookingUrl here without touching layout code.
- */
 export const SEPTIC_CONFIG = {
   brandName: "Incodet",
   productName: "Wyatt",
@@ -20,31 +16,16 @@ export const SEPTIC_CONFIG = {
   demoPhoneDisplay: "",
   bookingUrl: "/booking?service=ai-calling-agent",
 
-  // New Year Founding Offer — editable spots & deadline (US Central CST UTC-6)
-  offerLabel: "New Year Founding Offer",
-  offerEndsLabel: "ends Jan 1",
-  offerEndsIso: "2027-01-01T00:00:00-06:00",
-  foundingSpotsTotal: 10,
-  foundingSpotsLeft: 6,
-  foundingLockMonths: 12,
-  pilotWaiverSpots: 5,
-  pilotDays: 14,
-
-  // Exact pricing — DO NOT ALTER without owner approval
+  foundingSpotsTotal: 3,
+  websiteFounding: 299,
+  websiteStandard: 399,
+  websiteCareMonthly: 49,
+  setupExisting: 149,
+  setupWithWebsite: 0,
   agentListMonthly: 199,
   agentFoundingMonthly: 149,
   includedMinutes: 300,
   overagePerMinute: 0.35,
-
-  setupExisting: 149,
-  setupWithWebsite: 99,
-
-  websiteStandard: 499,
-  websiteTemplate: 399,
-  websiteCareMonthly: 49,
-
-  // Bundle: $499 website + $99 setup with our website = $598 one-time standard
-  bundleOneTimeStandard: 598,
 
   smsAlertsMonthly: 19,
 
@@ -55,30 +36,10 @@ export const SEPTIC_CONFIG = {
   dispatcherAnnual: "~$50k/yr",
 } as const;
 
-export interface OfferCountdown {
-  expired: boolean;
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
-export function getOfferCountdown(
-  nowMs: number,
-  endIso: string = SEPTIC_CONFIG.offerEndsIso,
-): OfferCountdown {
-  const targetMs = Date.parse(endIso);
-  const diffMs = targetMs - nowMs;
-  if (!Number.isFinite(diffMs) || diffMs <= 0) {
-    return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-  const totalSeconds = Math.floor(diffMs / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return { expired: false, days, hours, minutes, seconds };
-}
+export const firstClients = `First ${SEPTIC_CONFIG.foundingSpotsTotal} clients`;
+export const websiteTrial =
+  "Buy a website and try Wyatt for one month free. We waive the setup fee.";
+export const monthlyRates = `$${SEPTIC_CONFIG.agentFoundingMonthly}/mo for the first ${SEPTIC_CONFIG.foundingSpotsTotal} clients, then $${SEPTIC_CONFIG.agentListMonthly}/mo for new clients`;
 
 export const getDemoCallHref = () => {
   const digits = SEPTIC_CONFIG.demoPhone.replace(/[^\d+]/g, "");
@@ -296,7 +257,7 @@ export const septicCompareRows: SepticCompareRow[] = [
     feature: "Price",
     diy: "$49–$129/mo + your time",
     human: "$255–$740/mo",
-    incodet: "$149/mo founding · $199 list",
+    incodet: monthlyRates,
   },
 ];
 
@@ -337,9 +298,13 @@ export const septicFaqs: FaqItem[] = [
       "No. Only inbound overflow/after-hours calls, web chat, and callbacks requested with caller consent.",
   },
   {
+    question: "How does the free month of Wyatt work?",
+    answer: `${websiteTrial} If you keep Wyatt after the trial, the first ${SEPTIC_CONFIG.foundingSpotsTotal} clients pay $${SEPTIC_CONFIG.agentFoundingMonthly}/month. The regular rate is $${SEPTIC_CONFIG.agentListMonthly}/month. You can keep your website without Wyatt.`,
+  },
+  {
     question: "Is there a contract?",
     answer:
-      "No contract, cancel anytime. Start with a 14-day overflow pilot with a written usage cap before committing.",
+      "No contract, cancel anytime. If you only need the agent, ask about our 14-day overflow pilot with a written usage cap.",
   },
   {
     question: "Who owns our website and domain?",
