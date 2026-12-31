@@ -141,7 +141,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname!=='/deck'&&location.pathname!=='/septic'&&!location.pathname.startsWith('/septic/')&&!sessionStorage.getItem('incodet_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch(e){}`,
+            __html: `try{if(location.pathname!=='/deck'&&location.pathname!=='/septic'&&!location.pathname.startsWith('/septic/')&&location.pathname!=='/hvac'&&!location.pathname.startsWith('/hvac/')&&location.pathname!=='/plumbing'&&!location.pathname.startsWith('/plumbing/')&&location.pathname!=='/roofing'&&!location.pathname.startsWith('/roofing/')&&!sessionStorage.getItem('incodet_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch(e){}`,
           }}
         />
         <HeadContent />
@@ -168,7 +168,10 @@ function RootComponent() {
   const isPortalApp = pathname.startsWith("/portal/");
   const isDeck = pathname === "/deck";
   const isSeptic = pathname === "/septic" || pathname.startsWith("/septic/");
-  const hideSiteChrome = isDeck || isSeptic;
+  const isHvac = pathname === "/hvac" || pathname.startsWith("/hvac/");
+  const isPlumbing = pathname === "/plumbing" || pathname.startsWith("/plumbing/");
+  const isRoofing = pathname === "/roofing" || pathname.startsWith("/roofing/");
+  const hideSiteChrome = isDeck || isSeptic || isHvac || isPlumbing || isRoofing;
 
   useEffect(() => {
     if (hideSiteChrome) {
