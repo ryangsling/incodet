@@ -241,7 +241,7 @@ export function PlumbingLandingPage() {
             <h1 className="type-h1 mt-4 text-on-dark sm:mt-5">
               Burst pipe at 2am?
               <br />
-              <span className="font-accent font-normal italic">Wyatt picks up.</span>
+              <span className="font-accent font-normal italic">Ellis picks up.</span>
             </h1>
             <p className="mt-3 max-w-md text-[17px] leading-[1.4] text-on-dark/90 sm:mt-4 sm:text-[19px]">
               24/7 overflow and after-hours answering on your existing number.
@@ -258,7 +258,7 @@ export function PlumbingLandingPage() {
                   "h-12 w-full sm:h-14 sm:w-auto",
                 )}
               >
-                Talk to Wyatt demo
+                Talk to Ellis demo
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>
               <PillLink
@@ -372,7 +372,7 @@ export function PlumbingLandingPage() {
             <PillBadge>Simple math</PillBadge>
             <h2 className="type-h2 mt-5">One saved call pays twice</h2>
             <p className="mt-5 text-[19px] font-medium text-ink">
-              One saved plumbing call a month pays for Wyatt twice.
+              One saved plumbing call a month pays for Ellis twice.
             </p>
             <p className="mt-4 type-body text-body">
               A residential plumbing call runs about{" "}
@@ -408,7 +408,7 @@ export function PlumbingLandingPage() {
                 <div>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="text-[16px] font-medium text-ink">
-                      Wyatt per month · First 3 clients
+                      Ellis per month · First 3 clients
                     </span>
                     <span className="text-[32px] leading-none font-medium tracking-tight text-ink tabular-nums">
                       ${PLUMBING_CONFIG.agentFirst3Monthly}
@@ -466,7 +466,7 @@ export function PlumbingLandingPage() {
             <span className="inline-flex items-center rounded-full border border-hairline-dark bg-dark-card px-4 py-1.5 type-small font-medium text-on-dark">
               Live demo
             </span>
-            <h2 className="type-h2 mt-5 text-on-dark">Try Wyatt yourself before spending a dime</h2>
+            <h2 className="type-h2 mt-5 text-on-dark">Try Ellis yourself before spending a dime</h2>
             <p className="mt-5 type-body text-on-dark-muted">
               Test the live demo built for{" "}
               <strong className="font-medium text-on-dark">{PLUMBING_CONFIG.demoCompany}</strong> at{" "}
@@ -482,7 +482,7 @@ export function PlumbingLandingPage() {
                 onClick={() => trackPlumbingEvent("demo_click", { location: "demo_section" })}
                 className={cn(pillButton({ variant: "primary-inverted", size: "lg" }))}
               >
-                Talk to Wyatt
+                Talk to Ellis
                 <ExternalLink aria-hidden className="size-4" />
               </a>
             </div>
@@ -540,7 +540,7 @@ export function PlumbingLandingPage() {
       <Section id="pricing" theme="light">
         <div ref={pricingRef}>
           <SectionHeading title="Simple, transparent pricing">
-            Buy a website and try Wyatt for one month free. We waive the setup fee. All prices are
+            Buy a website and try Ellis for one month free. We waive the setup fee. All prices are
             in USD.
           </SectionHeading>
 
@@ -557,7 +557,7 @@ export function PlumbingLandingPage() {
                 </p>
                 <ul className="mt-8 flex flex-1 flex-col gap-3">
                   <PricingItem>You own your website and domain</PricingItem>
-                  <PricingItem>One free month of Wyatt with setup included</PricingItem>
+                  <PricingItem>One free month of Ellis with setup included</PricingItem>
                   <PricingItem>
                     Optional website care for ${PLUMBING_CONFIG.websiteCareMonthly}/mo
                   </PricingItem>
@@ -574,10 +574,10 @@ export function PlumbingLandingPage() {
               </article>
             </Reveal>
 
-            {/* Card 2: Wyatt Agent */}
+            {/* Card 2: Ellis Agent */}
             <Reveal delay={80}>
               <article className="flex h-full flex-col rounded-card border border-border bg-bg-soft p-7 md:p-8">
-                <h3 className="type-h3">Wyatt Agent</h3>
+                <h3 className="type-h3">Ellis Agent</h3>
                 <p className="mt-8 text-[36px] leading-none font-medium tracking-tight text-ink tabular-nums sm:text-[44px]">
                   ${PLUMBING_CONFIG.agentFirst3Monthly}/mo
                 </p>
@@ -605,11 +605,11 @@ export function PlumbingLandingPage() {
               </article>
             </Reveal>
 
-            {/* Card 3: Website + Wyatt */}
+            {/* Card 3: Website + Ellis */}
             <Reveal delay={160}>
               <article className="flex h-full flex-col rounded-card bg-dark p-7 text-on-dark-muted shadow-pill md:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="type-h3 text-on-dark">Website + Wyatt</h3>
+                  <h3 className="type-h3 text-on-dark">Website + Ellis</h3>
                   <span className="rounded-full bg-mint px-3 py-1 type-small font-medium text-mint-ink">
                     First month free
                   </span>
@@ -621,12 +621,12 @@ export function PlumbingLandingPage() {
                   First 3 clients · Regular ${PLUMBING_CONFIG.websiteRegular}
                 </p>
                 <ul className="mt-8 flex flex-1 flex-col gap-3">
-                  <PricingItem dark>$0 setup and one free month of Wyatt</PricingItem>
+                  <PricingItem dark>$0 setup and one free month of Ellis</PricingItem>
                   <PricingItem dark>
-                    Keep Wyatt for ${PLUMBING_CONFIG.agentFirst3Monthly}/mo for the first 3 clients,
+                    Keep Ellis for ${PLUMBING_CONFIG.agentFirst3Monthly}/mo for the first 3 clients,
                     or ${PLUMBING_CONFIG.agentRegularMonthly}/mo at the regular rate
                   </PricingItem>
-                  <PricingItem dark>Keep your website even if you cancel Wyatt</PricingItem>
+                  <PricingItem dark>Keep your website even if you cancel Ellis</PricingItem>
                 </ul>
                 <PillLink
                   to="/booking"
@@ -777,14 +777,14 @@ export function PlumbingLandingPage() {
         <div className="container-site relative z-10 max-w-4xl py-20 text-center md:py-28">
           <Reveal>
             <span className="inline-flex items-center rounded-full bg-mint px-4 py-1.5 type-small font-medium text-mint-ink">
-              One free month of Wyatt with every website
+              One free month of Ellis with every website
             </span>
             <h2 className="type-h2 mt-6 text-on-dark">
               Bring your service ZIP to a{" "}
               <span className="font-accent font-normal italic">12-minute walkthrough</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl type-body text-on-dark/85">
-              See how Wyatt handles overflow and after-hours calls for your area.
+              See how Ellis handles overflow and after-hours calls for your area.
             </p>
 
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -808,7 +808,7 @@ export function PlumbingLandingPage() {
                   "bg-dark/45",
                 )}
               >
-                Talk to Wyatt demo
+                Talk to Ellis demo
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>
             </div>
@@ -883,7 +883,7 @@ export function PlumbingLandingPage() {
           </div>
 
           <div className="mt-8 border-t border-border pt-6 type-small text-muted-foreground">
-            <p>© 2026 Incodet. Demo business (Bluestem Ridge Plumbing) is fictional.</p>
+            <p>© 2026 Incodet. Demo business (Cedar Gauge Plumbing) is fictional.</p>
           </div>
         </div>
       </footer>
@@ -912,7 +912,7 @@ export function PlumbingLandingPage() {
             className="flex min-h-[48px] min-w-0 items-center justify-center gap-1 rounded-full border border-hairline-dark bg-dark-card px-2 text-[13px] font-medium whitespace-nowrap text-on-dark sm:gap-1.5 sm:text-[14px]"
           >
             <MessageSquare aria-hidden className="size-3.5 shrink-0 sm:size-4" />
-            <span>Talk to Wyatt</span>
+            <span>Talk to Ellis</span>
           </a>
           <Link
             to="/booking"

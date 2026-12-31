@@ -33,12 +33,12 @@ describe("/plumbing landing page config, calculator, and content rules", () => {
     expect(PLUMBING_CONFIG.avgCallHigh).toBe(500);
     expect(PLUMBING_CONFIG.defaultMissedCalls).toBe(3);
     expect(PLUMBING_CONFIG.defaultAvgJob).toBe(400);
-    expect(PLUMBING_CONFIG.demoCompany).toBe("Bluestem Ridge Plumbing");
+    expect(PLUMBING_CONFIG.demoCompany).toBe("Cedar Gauge Plumbing");
     expect(PLUMBING_CONFIG.demoUrl).toBe("https://plumbing.incodet.com");
     expect(PLUMBING_CONFIG.bookingUrl).toBe("/booking?service=ai-calling-agent");
     expect(PLUMBING_CONFIG.promoPill).toBe("First 3 clients");
-    expect(PLUMBING_CONFIG.promoMiddle).toBe("$299 website · Wyatt $149/mo");
-    expect(PLUMBING_CONFIG.promoEnd).toBe("Get one month of Wyatt free with a website");
+    expect(PLUMBING_CONFIG.promoMiddle).toBe("$299 website · Ellis $149/mo");
+    expect(PLUMBING_CONFIG.promoEnd).toBe("Get one month of Ellis free with a website");
   });
 
   it("calculates missed call loss accurately and never produces NaN", () => {
@@ -86,12 +86,12 @@ describe("/plumbing landing page config, calculator, and content rules", () => {
       incodet: "Built for leaks, backups and after-hours calls",
     });
     expect(plumbingFaqs).toHaveLength(10);
-    expect(plumbingOwnerSample.callerName).toBe("Jordan Ellis");
-    expect(plumbingOwnerSample.callerPhone).toBe("830-555-0163");
-    expect(plumbingOwnerSample.address).toBe("17 Mesquite Ln, Boerne, TX");
+    expect(plumbingOwnerSample.callerName).toBe("Jordan Brooks");
+    expect(plumbingOwnerSample.callerPhone).toBe("919-555-0163");
+    expect(plumbingOwnerSample.address).toBe("17 Dogwood Ln, Raleigh, NC");
     expect(plumbingOwnerSample.urgency).toBe("BURST PIPE");
     expect(plumbingOwnerSample.alertLine).toBe(
-      "BURST PIPE, Jordan Ellis, 830-555-0163, 17 Mesquite Ln Boerne TX, water through kitchen ceiling, first slot requested",
+      "BURST PIPE, Jordan Brooks, 919-555-0163, 17 Dogwood Ln Raleigh NC, water through kitchen ceiling, first slot requested",
     );
   });
 
@@ -124,7 +124,7 @@ describe("/plumbing landing page config, calculator, and content rules", () => {
     // Exact copy & clean assets
     expect(combined).toContain("Plumbing Answering Service + Website | Incodet");
     expect(combined).toContain(
-      "24/7 overflow and after-hours answering for US plumbing companies. Wyatt answers on your existing number, books jobs and alerts you to burst pipes and backups.",
+      "24/7 overflow and after-hours answering for US plumbing companies. Ellis answers on your existing number, books jobs and alerts you to burst pipes and backups.",
     );
     expect(combined).toContain("plumbing_hero_van_1798732854828.jpg");
     expect(combined).toContain("plumbing_owner_field_clean_1798732874496.jpg");

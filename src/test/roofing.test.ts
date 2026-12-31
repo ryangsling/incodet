@@ -33,12 +33,12 @@ describe("/roofing landing page config, calculator, and content rules", () => {
     expect(ROOFING_CONFIG.defaultMissedCalls).toBe(4);
     expect(ROOFING_CONFIG.defaultAvgJob).toBe(9511);
     expect(ROOFING_CONFIG.defaultCloseRatePct).toBe(20);
-    expect(ROOFING_CONFIG.demoCompany).toBe("Bluestem Ridge Roofing");
+    expect(ROOFING_CONFIG.demoCompany).toBe("Slate Wren Roofing");
     expect(ROOFING_CONFIG.demoUrl).toBe("https://roofing.incodet.com");
     expect(ROOFING_CONFIG.bookingUrl).toBe("/booking?service=ai-calling-agent");
     expect(ROOFING_CONFIG.promoPill).toBe("First 3 clients");
-    expect(ROOFING_CONFIG.promoMiddle).toBe("$299 website · Wyatt $149/mo");
-    expect(ROOFING_CONFIG.promoEnd).toBe("Get one month of Wyatt free with a website");
+    expect(ROOFING_CONFIG.promoMiddle).toBe("$299 website · Mara $149/mo");
+    expect(ROOFING_CONFIG.promoEnd).toBe("Get one month of Mara free with a website");
   });
 
   it("calculates missed estimate loss accurately with close rate and never produces NaN", () => {
@@ -88,11 +88,11 @@ describe("/roofing landing page config, calculator, and content rules", () => {
     });
     expect(roofingFaqs).toHaveLength(12);
     expect(roofingOwnerSample.callerName).toBe("Priya Natarajan");
-    expect(roofingOwnerSample.callerPhone).toBe("830-555-0129");
-    expect(roofingOwnerSample.address).toBe("305 Hilltop Rd, Boerne, TX");
+    expect(roofingOwnerSample.callerPhone).toBe("303-555-0129");
+    expect(roofingOwnerSample.address).toBe("305 Aspen Ridge Rd, Denver, CO");
     expect(roofingOwnerSample.urgency).toBe("ACTIVE LEAK");
     expect(roofingOwnerSample.alertLine).toBe(
-      "ACTIVE LEAK, Priya Natarajan, 830-555-0129, 305 Hilltop Rd Boerne TX, water dripping in upstairs bedroom after storm, today requested",
+      "ACTIVE LEAK, Priya Natarajan, 303-555-0129, 305 Aspen Ridge Rd Denver CO, water dripping in upstairs bedroom after storm, today requested",
     );
   });
 
@@ -125,7 +125,7 @@ describe("/roofing landing page config, calculator, and content rules", () => {
     // Exact copy & clean assets
     expect(combined).toContain("Roofing Answering Service + Website | Incodet");
     expect(combined).toContain(
-      "24/7 overflow and after-hours answering for US roofing contractors. Wyatt answers storm-day calls on your existing number and books inspections.",
+      "24/7 overflow and after-hours answering for US roofing contractors. Mara answers storm-day calls on your existing number and books inspections.",
     );
     expect(combined).toContain("roofing_hero_truck_1798733129987.jpg");
     expect(combined).toContain("roofing_owner_field_clean_1798733160418.jpg");

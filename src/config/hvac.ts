@@ -5,14 +5,14 @@ export type HvacEventName =
 
 export const HVAC_CONFIG = {
   brandName: "Incodet",
-  productName: "Wyatt",
-  demoCompany: "Bluestem Ridge Heating & Air",
+  productName: "Nora",
+  demoCompany: "Prairie Kestrel Heating & Air",
   demoUrl: "https://hvac.incodet.com",
   bookingUrl: "/booking?service=ai-calling-agent",
 
   promoPill: "First 3 clients",
-  promoMiddle: "$299 website · Wyatt $149/mo",
-  promoEnd: "Get one month of Wyatt free with a website",
+  promoMiddle: "$299 website · Nora $149/mo",
+  promoEnd: "Get one month of Nora free with a website",
 
   websiteFirst3: 299,
   websiteRegular: 399,
@@ -179,11 +179,11 @@ export const hvacHowSteps: HvacHowStep[] = [
   {
     number: "01",
     title: "Forward unanswered calls",
-    detail: "Keep your current number. Only missed, busy or after-hours calls roll over to Wyatt.",
+    detail: "Keep your current number. Only missed, busy or after-hours calls roll over to Nora.",
   },
   {
     number: "02",
-    title: "Wyatt answers as your assistant",
+    title: "Nora answers as your assistant",
     detail:
       "Tuned to your service area, pricing rules and hours. Same rules on phone and website chat.",
   },
@@ -204,20 +204,20 @@ export const hvacHowSteps: HvacHowStep[] = [
 export const hvacOwnerSample = {
   urgency: "NO HEAT",
   alertLine:
-    "NO HEAT, Marcus Reyes, 830-555-0187, 48 Live Oak Dr Boerne TX, furnace not starting, kids at home, tonight requested",
+    "NO HEAT, Marcus Reyes, 316-555-0187, 48 Cottonwood Dr Wichita KS, furnace not starting, kids at home, tonight requested",
   callerName: "Marcus Reyes",
-  callerPhone: "830-555-0187",
-  address: "48 Live Oak Dr, Boerne, TX",
+  callerPhone: "316-555-0187",
+  address: "48 Cottonwood Dr, Wichita, KS",
   channel: "After-hours call · 9:14 PM",
   summaryPoints: [
-    "Confirmed property is in service ZIP 78006",
+    "Confirmed property is in service ZIP 67206",
     "Thermostat set to heat and breaker checked, furnace still not starting",
     "Tried on-call transfer (no answer), escalated right away",
     "Captured note: gas furnace, about 12 years old",
   ],
   bookingType: "Emergency No-Heat Repair",
   bookingDate: "Tomorrow · 7:00 AM to 9:00 AM",
-  bookingLocation: "Boerne, TX · ZIP 78006",
+  bookingLocation: "Wichita, KS · ZIP 67206",
   bookingStatus: "Pending owner confirmation",
 } as const;
 
@@ -235,7 +235,7 @@ export const hvacDemoScenarios: HvacDemoScenario[] = [
     tag: "Urgent",
     title: "No heat at night",
     prompt:
-      "Say: \"Hi, it's late, our furnace stopped and the house is getting cold. We're in Boerne.\"",
+      "Say: \"Hi, it's late, our furnace stopped and the house is getting cold. We're in Wichita.\"",
     whatToWatch:
       "Calm troubleshooting questions, address capture, urgency flagging and on-call escalation.",
   },
@@ -251,7 +251,7 @@ export const hvacDemoScenarios: HvacDemoScenario[] = [
     tag: "Booking",
     title: "Book tomorrow",
     prompt:
-      'Say: "Can someone come out tomorrow morning? The AC is blowing warm air. We\'re at 210 Cypress Bend."',
+      'Say: "Can someone come out tomorrow morning? The AC is blowing warm air. We\'re at 210 Redbud Ln."',
     whatToWatch: "Collects name, phone, address, ZIP, system type and preferred window.",
   },
 ];
@@ -304,44 +304,44 @@ export const hvacCompareRows: HvacCompareRow[] = [
 
 export const hvacFaqs: FaqItem[] = [
   {
-    question: "Does Wyatt sound robotic?",
+    question: "Does Nora sound robotic?",
     answer:
-      "No. Natural conversation, no 'press 1' menus. Try the live demo at hvac.incodet.com and interrupt him mid-sentence.",
+      "No. Natural conversation, no 'press 1' menus. Try the live demo at hvac.incodet.com and interrupt her mid-sentence.",
   },
   {
     question: "We already have an answering service. Why switch?",
     answer:
-      "Human services usually run $255 to $740 a month and just take messages. Wyatt checks your service area, asks the right HVAC questions, and books or requests windows.",
+      "Human services usually run $255 to $740 a month and just take messages. Nora checks your service area, asks the right HVAC questions, and books or requests windows.",
   },
   {
     question: "Does it work with ServiceTitan, Jobber or Housecall Pro?",
     answer:
-      "Wyatt books into standard calendars (like Google Calendar) or sends structured alerts your office drops straight into ServiceTitan, Jobber or Housecall Pro.",
+      "Nora books into standard calendars (like Google Calendar) or sends structured alerts your office drops straight into ServiceTitan, Jobber or Housecall Pro.",
   },
   {
     question: "Can urgent calls transfer to me live?",
     answer:
-      "Yes. Turn on live transfer and Wyatt tries your on-call cell first for the emergencies you pick, like no heat in a freeze, then sends an urgent alert if nobody picks up.",
+      "Yes. Turn on live transfer and Nora tries your on-call cell first for the emergencies you pick, like no heat in a freeze, then sends an urgent alert if nobody picks up.",
   },
   {
     question: "How do recording and consent work?",
     answer:
-      "Wyatt introduces himself as your automated assistant and plays a brief disclosure when recording is on, matched to your state rules.",
+      "Nora introduces herself as your automated assistant and plays a brief disclosure when recording is on, matched to your state rules.",
   },
   {
-    question: "Can Wyatt answer in Spanish?",
+    question: "Can Nora answer in Spanish?",
     answer:
       "Yes. Bilingual English and Spanish coverage can be turned on during onboarding, based on your service area.",
   },
   {
-    question: "Does Wyatt make cold outbound calls?",
+    question: "Does Nora make cold outbound calls?",
     answer:
       "No. Only inbound overflow and after-hours calls, web chat, and callbacks the caller asks for.",
   },
   {
-    question: "How does the free month of Wyatt work?",
+    question: "How does the free month of Nora work?",
     answer:
-      "Buy a website and try Wyatt for one month free. We waive the setup fee. If you keep Wyatt after the trial, the first 3 clients pay $149/month. The regular rate is $199/month. You can keep your website without Wyatt.",
+      "Buy a website and try Nora for one month free. We waive the setup fee. If you keep Nora after the trial, the first 3 clients pay $149/month. The regular rate is $199/month. You can keep your website without Nora.",
   },
   {
     question: "Is there a contract?",

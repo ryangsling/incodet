@@ -236,7 +236,7 @@ export function HvacLandingPage() {
             <h1 className="type-h1 mt-4 text-on-dark sm:mt-5">
               No heat at 9pm?
               <br />
-              <span className="font-accent font-normal italic">Wyatt picks up.</span>
+              <span className="font-accent font-normal italic">Nora picks up.</span>
             </h1>
             <p className="mt-3 max-w-md text-[17px] leading-[1.4] text-on-dark/90 sm:mt-4 sm:text-[19px]">
               24/7 overflow and after-hours answering on your existing number.
@@ -253,7 +253,7 @@ export function HvacLandingPage() {
                   "h-12 w-full sm:h-14 sm:w-auto",
                 )}
               >
-                Talk to Wyatt demo
+                Talk to Nora demo
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>
               <PillLink
@@ -367,7 +367,7 @@ export function HvacLandingPage() {
             <PillBadge>Simple math</PillBadge>
             <h2 className="type-h2 mt-5">One saved repair pays twice</h2>
             <p className="mt-5 text-[19px] font-medium text-ink">
-              One saved repair a month pays for Wyatt twice.
+              One saved repair a month pays for Nora twice.
             </p>
             <p className="mt-4 type-body text-body">
               An average HVAC repair runs around{" "}
@@ -410,7 +410,7 @@ export function HvacLandingPage() {
                 <div>
                   <div className="flex items-baseline justify-between gap-4">
                     <span className="text-[16px] font-medium text-ink">
-                      Wyatt per month · First 3 clients
+                      Nora per month · First 3 clients
                     </span>
                     <span className="text-[32px] leading-none font-medium tracking-tight text-ink tabular-nums">
                       ${HVAC_CONFIG.agentFirst3Monthly}
@@ -468,7 +468,7 @@ export function HvacLandingPage() {
             <span className="inline-flex items-center rounded-full border border-hairline-dark bg-dark-card px-4 py-1.5 type-small font-medium text-on-dark">
               Live demo
             </span>
-            <h2 className="type-h2 mt-5 text-on-dark">Try Wyatt yourself before spending a dime</h2>
+            <h2 className="type-h2 mt-5 text-on-dark">Try Nora yourself before spending a dime</h2>
             <p className="mt-5 type-body text-on-dark-muted">
               Test the live demo built for{" "}
               <strong className="font-medium text-on-dark">{HVAC_CONFIG.demoCompany}</strong> at{" "}
@@ -484,7 +484,7 @@ export function HvacLandingPage() {
                 onClick={() => trackHvacEvent("demo_click", { location: "demo_section" })}
                 className={cn(pillButton({ variant: "primary-inverted", size: "lg" }))}
               >
-                Talk to Wyatt
+                Talk to Nora
                 <ExternalLink aria-hidden className="size-4" />
               </a>
             </div>
@@ -542,8 +542,8 @@ export function HvacLandingPage() {
       <Section id="pricing" theme="light">
         <div ref={pricingRef}>
           <SectionHeading title="Simple, transparent pricing">
-            Buy a website and try Wyatt for one month free. We waive the setup fee. All prices are
-            in USD.
+            Buy a website and try Nora for one month free. We waive the setup fee. All prices are in
+            USD.
           </SectionHeading>
 
           <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-3">
@@ -559,7 +559,7 @@ export function HvacLandingPage() {
                 </p>
                 <ul className="mt-8 flex flex-1 flex-col gap-3">
                   <PricingItem>You own your website and domain</PricingItem>
-                  <PricingItem>One free month of Wyatt with setup included</PricingItem>
+                  <PricingItem>One free month of Nora with setup included</PricingItem>
                   <PricingItem>
                     Optional website care for ${HVAC_CONFIG.websiteCareMonthly}/mo
                   </PricingItem>
@@ -576,10 +576,10 @@ export function HvacLandingPage() {
               </article>
             </Reveal>
 
-            {/* Card 2: Wyatt Agent */}
+            {/* Card 2: Nora Agent */}
             <Reveal delay={80}>
               <article className="flex h-full flex-col rounded-card border border-border bg-bg-soft p-7 md:p-8">
-                <h3 className="type-h3">Wyatt Agent</h3>
+                <h3 className="type-h3">Nora Agent</h3>
                 <p className="mt-8 text-[36px] leading-none font-medium tracking-tight text-ink tabular-nums sm:text-[44px]">
                   ${HVAC_CONFIG.agentFirst3Monthly}/mo
                 </p>
@@ -604,11 +604,11 @@ export function HvacLandingPage() {
               </article>
             </Reveal>
 
-            {/* Card 3: Website + Wyatt */}
+            {/* Card 3: Website + Nora */}
             <Reveal delay={160}>
               <article className="flex h-full flex-col rounded-card bg-dark p-7 text-on-dark-muted shadow-pill md:p-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="type-h3 text-on-dark">Website + Wyatt</h3>
+                  <h3 className="type-h3 text-on-dark">Website + Nora</h3>
                   <span className="rounded-full bg-mint px-3 py-1 type-small font-medium text-mint-ink">
                     First month free
                   </span>
@@ -620,12 +620,12 @@ export function HvacLandingPage() {
                   First 3 clients · Regular ${HVAC_CONFIG.websiteRegular}
                 </p>
                 <ul className="mt-8 flex flex-1 flex-col gap-3">
-                  <PricingItem dark>$0 setup and one free month of Wyatt</PricingItem>
+                  <PricingItem dark>$0 setup and one free month of Nora</PricingItem>
                   <PricingItem dark>
-                    Keep Wyatt for ${HVAC_CONFIG.agentFirst3Monthly}/mo for the first 3 clients, or
-                    ${HVAC_CONFIG.agentRegularMonthly}/mo at the regular rate
+                    Keep Nora for ${HVAC_CONFIG.agentFirst3Monthly}/mo for the first 3 clients, or $
+                    {HVAC_CONFIG.agentRegularMonthly}/mo at the regular rate
                   </PricingItem>
-                  <PricingItem dark>Keep your website even if you cancel Wyatt</PricingItem>
+                  <PricingItem dark>Keep your website even if you cancel Nora</PricingItem>
                 </ul>
                 <PillLink
                   to="/booking"
@@ -776,14 +776,14 @@ export function HvacLandingPage() {
         <div className="container-site relative z-10 max-w-4xl py-20 text-center md:py-28">
           <Reveal>
             <span className="inline-flex items-center rounded-full bg-mint px-4 py-1.5 type-small font-medium text-mint-ink">
-              One free month of Wyatt with every website
+              One free month of Nora with every website
             </span>
             <h2 className="type-h2 mt-6 text-on-dark">
               Bring your service ZIP to a{" "}
               <span className="font-accent font-normal italic">12-minute walkthrough</span>
             </h2>
             <p className="mx-auto mt-4 max-w-xl type-body text-on-dark/85">
-              See how Wyatt handles overflow and after-hours calls for your area.
+              See how Nora handles overflow and after-hours calls for your area.
             </p>
 
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
@@ -807,7 +807,7 @@ export function HvacLandingPage() {
                   "bg-dark/45",
                 )}
               >
-                Talk to Wyatt demo
+                Talk to Nora demo
                 <ArrowUpRight aria-hidden className="size-4" />
               </a>
             </div>
@@ -882,7 +882,7 @@ export function HvacLandingPage() {
           </div>
 
           <div className="mt-8 border-t border-border pt-6 type-small text-muted-foreground">
-            <p>© 2026 Incodet. Demo business (Bluestem Ridge Heating &amp; Air) is fictional.</p>
+            <p>© 2026 Incodet. Demo business (Prairie Kestrel Heating &amp; Air) is fictional.</p>
           </div>
         </div>
       </footer>
@@ -911,7 +911,7 @@ export function HvacLandingPage() {
             className="flex min-h-[48px] min-w-0 items-center justify-center gap-1 rounded-full border border-hairline-dark bg-dark-card px-2 text-[13px] font-medium whitespace-nowrap text-on-dark sm:gap-1.5 sm:text-[14px]"
           >
             <MessageSquare aria-hidden className="size-3.5 shrink-0 sm:size-4" />
-            <span>Talk to Wyatt</span>
+            <span>Talk to Nora</span>
           </a>
           <Link
             to="/booking"

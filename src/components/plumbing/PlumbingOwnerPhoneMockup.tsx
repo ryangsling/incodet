@@ -46,7 +46,7 @@ export function PlumbingOwnerPhoneMockup() {
                   <Send aria-hidden className="size-3" />
                   Telegram + Email
                 </span>
-                <span>Wyatt Alert</span>
+                <span>Ellis Alert</span>
               </div>
             </div>
 

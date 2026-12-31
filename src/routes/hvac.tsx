@@ -6,13 +6,13 @@ import { breadcrumbLd, faqLd, jsonLd, seoHead } from "@/lib/seo";
 
 const title = "HVAC Answering Service + Website | Incodet";
 const description =
-  "24/7 overflow and after-hours answering for US HVAC companies. Wyatt answers on your existing number, books jobs and alerts you to real emergencies.";
+  "24/7 overflow and after-hours answering for US HVAC companies. Nora answers on your existing number, books jobs and alerts you to real emergencies.";
 
 const hvacServiceLd = () =>
   jsonLd({
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Wyatt, HVAC Answering Service + Website",
+    name: "Nora, HVAC Answering Service + Website",
     serviceType: "Phone Receptionist and Website for HVAC Companies",
     description,
     url: `${site.siteUrl}/hvac`,
@@ -24,11 +24,11 @@ const hvacServiceLd = () =>
         name: "HVAC Website (First 3 clients)",
         price: String(HVAC_CONFIG.websiteFirst3),
         priceCurrency: "USD",
-        description: `Regular $${HVAC_CONFIG.websiteRegular}. One free month of Wyatt with setup included. Optional website care $${HVAC_CONFIG.websiteCareMonthly}/mo.`,
+        description: `Regular $${HVAC_CONFIG.websiteRegular}. One free month of Nora with setup included. Optional website care $${HVAC_CONFIG.websiteCareMonthly}/mo.`,
       },
       {
         "@type": "Offer",
-        name: "Wyatt Agent (First 3 clients)",
+        name: "Nora Agent (First 3 clients)",
         price: String(HVAC_CONFIG.agentFirst3Monthly),
         priceCurrency: "USD",
         description: `Regular $${HVAC_CONFIG.agentRegularMonthly}/mo. ${HVAC_CONFIG.includedMinutes} call minutes per month, overage $${HVAC_CONFIG.overagePerMinute.toFixed(2)}/min.`,

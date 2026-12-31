@@ -46,7 +46,7 @@ export function RoofingOwnerPhoneMockup() {
                   <Send aria-hidden className="size-3" />
                   Telegram + Email
                 </span>
-                <span>Wyatt Alert</span>
+                <span>Mara Alert</span>
               </div>
             </div>
 

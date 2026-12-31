@@ -31,12 +31,12 @@ describe("/hvac landing page config, calculator, and content rules", () => {
     expect(HVAC_CONFIG.pilotDays).toBe(14);
     expect(HVAC_CONFIG.avgRepair).toBe(350);
     expect(HVAC_CONFIG.avgFurnaceReplacement).toBe(4500);
-    expect(HVAC_CONFIG.demoCompany).toBe("Bluestem Ridge Heating & Air");
+    expect(HVAC_CONFIG.demoCompany).toBe("Prairie Kestrel Heating & Air");
     expect(HVAC_CONFIG.demoUrl).toBe("https://hvac.incodet.com");
     expect(HVAC_CONFIG.bookingUrl).toBe("/booking?service=ai-calling-agent");
     expect(HVAC_CONFIG.promoPill).toBe("First 3 clients");
-    expect(HVAC_CONFIG.promoMiddle).toBe("$299 website · Wyatt $149/mo");
-    expect(HVAC_CONFIG.promoEnd).toBe("Get one month of Wyatt free with a website");
+    expect(HVAC_CONFIG.promoMiddle).toBe("$299 website · Nora $149/mo");
+    expect(HVAC_CONFIG.promoEnd).toBe("Get one month of Nora free with a website");
   });
 
   it("calculates missed call loss accurately and never produces NaN", () => {
@@ -79,8 +79,8 @@ describe("/hvac landing page config, calculator, and content rules", () => {
     ]);
     expect(hvacFaqs).toHaveLength(10);
     expect(hvacOwnerSample.callerName).toBe("Marcus Reyes");
-    expect(hvacOwnerSample.callerPhone).toBe("830-555-0187");
-    expect(hvacOwnerSample.address).toBe("48 Live Oak Dr, Boerne, TX");
+    expect(hvacOwnerSample.callerPhone).toBe("316-555-0187");
+    expect(hvacOwnerSample.address).toBe("48 Cottonwood Dr, Wichita, KS");
     expect(hvacOwnerSample.urgency).toBe("NO HEAT");
   });
 
@@ -113,7 +113,7 @@ describe("/hvac landing page config, calculator, and content rules", () => {
     // Exact copy & clean assets
     expect(combined).toContain("HVAC Answering Service + Website | Incodet");
     expect(combined).toContain(
-      "24/7 overflow and after-hours answering for US HVAC companies. Wyatt answers on your existing number, books jobs and alerts you to real emergencies.",
+      "24/7 overflow and after-hours answering for US HVAC companies. Nora answers on your existing number, books jobs and alerts you to real emergencies.",
     );
     expect(combined).toContain("hvac_hero_van_clean_1798732402177.jpg");
     expect(combined).toContain("hvac_owner_field_clean_1798732402276.jpg");

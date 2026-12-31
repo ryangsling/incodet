@@ -6,13 +6,13 @@ import { breadcrumbLd, faqLd, jsonLd, seoHead } from "@/lib/seo";
 
 const title = "Roofing Answering Service + Website | Incodet";
 const description =
-  "24/7 overflow and after-hours answering for US roofing contractors. Wyatt answers storm-day calls on your existing number and books inspections.";
+  "24/7 overflow and after-hours answering for US roofing contractors. Mara answers storm-day calls on your existing number and books inspections.";
 
 const roofingServiceLd = () =>
   jsonLd({
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Wyatt, Roofing Answering Service + Website",
+    name: "Mara, Roofing Answering Service + Website",
     serviceType: "Phone Receptionist and Website for Roofing Contractors",
     description,
     url: `${site.siteUrl}/roofing`,
@@ -24,11 +24,11 @@ const roofingServiceLd = () =>
         name: "Roofing Website (First 3 clients)",
         price: String(ROOFING_CONFIG.websiteFirst3),
         priceCurrency: "USD",
-        description: `Regular $${ROOFING_CONFIG.websiteRegular}. One free month of Wyatt with setup included. Optional website care $${ROOFING_CONFIG.websiteCareMonthly}/mo.`,
+        description: `Regular $${ROOFING_CONFIG.websiteRegular}. One free month of Mara with setup included. Optional website care $${ROOFING_CONFIG.websiteCareMonthly}/mo.`,
       },
       {
         "@type": "Offer",
-        name: "Wyatt Agent (First 3 clients)",
+        name: "Mara Agent (First 3 clients)",
         price: String(ROOFING_CONFIG.agentFirst3Monthly),
         priceCurrency: "USD",
         description: `Regular $${ROOFING_CONFIG.agentRegularMonthly}/mo. ${ROOFING_CONFIG.includedMinutes} call minutes per month, overage $${ROOFING_CONFIG.overagePerMinute.toFixed(2)}/min.`,

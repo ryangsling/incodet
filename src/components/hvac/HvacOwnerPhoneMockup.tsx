@@ -46,7 +46,7 @@ export function HvacOwnerPhoneMockup() {
                   <Send aria-hidden className="size-3" />
                   Telegram + Email
                 </span>
-                <span>Wyatt Alert</span>
+                <span>Nora Alert</span>
               </div>
             </div>
 

@@ -5,14 +5,14 @@ export type RoofingEventName =
 
 export const ROOFING_CONFIG = {
   brandName: "Incodet",
-  productName: "Wyatt",
-  demoCompany: "Bluestem Ridge Roofing",
+  productName: "Mara",
+  demoCompany: "Slate Wren Roofing",
   demoUrl: "https://roofing.incodet.com",
   bookingUrl: "/booking?service=ai-calling-agent",
 
   promoPill: "First 3 clients",
-  promoMiddle: "$299 website · Wyatt $149/mo",
-  promoEnd: "Get one month of Wyatt free with a website",
+  promoMiddle: "$299 website · Mara $149/mo",
+  promoEnd: "Get one month of Mara free with a website",
 
   websiteFirst3: 299,
   websiteRegular: 399,
@@ -184,11 +184,11 @@ export const roofingHowSteps: RoofingHowStep[] = [
   {
     number: "01",
     title: "Forward unanswered calls",
-    detail: "Keep your current number. Only missed, busy or after-hours calls roll over to Wyatt.",
+    detail: "Keep your current number. Only missed, busy or after-hours calls roll over to Mara.",
   },
   {
     number: "02",
-    title: "Wyatt answers as your assistant",
+    title: "Mara answers as your assistant",
     detail:
       "Tuned to your service area, pricing rules and hours. Same rules on phone and website chat.",
   },
@@ -209,20 +209,20 @@ export const roofingHowSteps: RoofingHowStep[] = [
 export const roofingOwnerSample = {
   urgency: "ACTIVE LEAK",
   alertLine:
-    "ACTIVE LEAK, Priya Natarajan, 830-555-0129, 305 Hilltop Rd Boerne TX, water dripping in upstairs bedroom after storm, today requested",
+    "ACTIVE LEAK, Priya Natarajan, 303-555-0129, 305 Aspen Ridge Rd Denver CO, water dripping in upstairs bedroom after storm, today requested",
   callerName: "Priya Natarajan",
-  callerPhone: "830-555-0129",
-  address: "305 Hilltop Rd, Boerne, TX",
+  callerPhone: "303-555-0129",
+  address: "305 Aspen Ridge Rd, Denver, CO",
   channel: "After-hours call · 6:42 AM",
   summaryPoints: [
-    "Confirmed property is in service ZIP 78006",
+    "Confirmed property is in service ZIP 80210",
     "Advised a bucket under the drip and staying off the roof",
     "Tried on-call transfer (no answer), escalated right away",
     "Captured note: shingles missing on north side, insurance claim not filed yet",
   ],
   bookingType: "Storm Damage Inspection",
   bookingDate: "Today · 1:00 PM to 3:00 PM",
-  bookingLocation: "Boerne, TX · ZIP 78006",
+  bookingLocation: "Denver, CO · ZIP 80210",
   bookingStatus: "Pending owner confirmation",
 } as const;
 
@@ -240,7 +240,7 @@ export const roofingDemoScenarios: RoofingDemoScenario[] = [
     tag: "Urgent",
     title: "Leak after a storm",
     prompt:
-      'Say: "Hi, the storm last night tore off some shingles and water is dripping into our bedroom in Boerne."',
+      'Say: "Hi, the storm last night tore off some shingles and water is dripping into our bedroom in Denver."',
     whatToWatch:
       "Calm damage-limiting steps, address capture, urgency flagging and on-call escalation.",
   },
@@ -255,7 +255,7 @@ export const roofingDemoScenarios: RoofingDemoScenario[] = [
     id: "book-estimate",
     tag: "Booking",
     title: "Book an estimate",
-    prompt: 'Say: "Can someone come look at our roof this week? We\'re at 512 Ranch Rd."',
+    prompt: 'Say: "Can someone come look at our roof this week? We\'re at 512 Lookout Rd."',
     whatToWatch:
       "Collects name, phone, address, ZIP, roof age, insurance claim status and preferred window.",
   },
@@ -309,29 +309,29 @@ export const roofingCompareRows: RoofingCompareRow[] = [
 
 export const roofingFaqs: FaqItem[] = [
   {
-    question: "Does Wyatt sound robotic?",
+    question: "Does Mara sound robotic?",
     answer:
-      "No. Natural conversation, no 'press 1' menus. Try the live demo at roofing.incodet.com and interrupt him mid-sentence.",
+      "No. Natural conversation, no 'press 1' menus. Try the live demo at roofing.incodet.com and interrupt her mid-sentence.",
   },
   {
     question: "We already have an answering service. Why switch?",
     answer:
-      "Human services usually run $255 to $740 a month and just take messages. Wyatt checks your service area, asks about roof age and insurance claims, and books inspections.",
+      "Human services usually run $255 to $740 a month and just take messages. Mara checks your service area, asks about roof age and insurance claims, and books inspections.",
   },
   {
     question: "What happens on a storm day when calls pile up?",
     answer:
-      "Every call that rolls over gets answered by Wyatt, so homeowners don't hit voicemail while your crews are on roofs.",
+      "Every call that rolls over gets answered by Mara, so homeowners don't hit voicemail while your crews are on roofs.",
   },
   {
     question: "Does it work with Jobber or Housecall Pro?",
     answer:
-      "Wyatt books into standard calendars (like Google Calendar) or sends structured alerts your office drops straight into Jobber or Housecall Pro.",
+      "Mara books into standard calendars (like Google Calendar) or sends structured alerts your office drops straight into Jobber or Housecall Pro.",
   },
   {
     question: "Can urgent calls transfer to me live?",
     answer:
-      "Yes. Turn on live transfer and Wyatt tries your on-call cell first on active leaks, then sends an urgent alert if nobody picks up.",
+      "Yes. Turn on live transfer and Mara tries your on-call cell first on active leaks, then sends an urgent alert if nobody picks up.",
   },
   {
     question: "Can you follow up on estimates and ask for reviews?",
@@ -341,22 +341,22 @@ export const roofingFaqs: FaqItem[] = [
   {
     question: "How do recording and consent work?",
     answer:
-      "Wyatt introduces himself as your automated assistant and plays a brief disclosure when recording is on, matched to your state rules.",
+      "Mara introduces herself as your automated assistant and plays a brief disclosure when recording is on, matched to your state rules.",
   },
   {
-    question: "Can Wyatt answer in Spanish?",
+    question: "Can Mara answer in Spanish?",
     answer:
       "Yes. Bilingual English and Spanish coverage can be turned on during onboarding, based on your service area.",
   },
   {
-    question: "Does Wyatt make cold outbound calls?",
+    question: "Does Mara make cold outbound calls?",
     answer:
       "No. Only inbound overflow and after-hours calls, web chat, and callbacks the caller asks for.",
   },
   {
-    question: "How does the free month of Wyatt work?",
+    question: "How does the free month of Mara work?",
     answer:
-      "Buy a website and try Wyatt for one month free. We waive the setup fee. If you keep Wyatt after the trial, the first 3 clients pay $149/month. The regular rate is $199/month. You can keep your website without Wyatt.",
+      "Buy a website and try Mara for one month free. We waive the setup fee. If you keep Mara after the trial, the first 3 clients pay $149/month. The regular rate is $199/month. You can keep your website without Mara.",
   },
   {
     question: "Is there a contract?",
