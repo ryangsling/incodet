@@ -100,10 +100,10 @@ describe("/septic landing page pricing and content rules", () => {
     });
   });
 
-  it("leaves existing main pricing plans untouched", () => {
+  it("keeps updated main pricing plans", () => {
     expect(plans.map((p) => ({ id: p.id, setup: p.setup }))).toEqual([
-      { id: "starter", setup: "from $499" },
-      { id: "growth", setup: "from $999" },
+      { id: "starter", setup: "$299" },
+      { id: "growth", setup: "$0" },
       { id: "scale", setup: "from $3,499" },
     ]);
   });

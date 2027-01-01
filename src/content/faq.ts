@@ -16,7 +16,7 @@ const all: FaqItem[] = [
   {
     question: "What does pay for what you use mean?",
     answer:
-      "You only pay for the features you choose. Growth includes 300 AI call minutes a month, and extra minutes cost $0.20 each, billed only if you use them. Every feature is also available on its own.",
+      "You only pay for the features you choose. Growth includes 300 AI call minutes a month, and extra minutes cost $0.35 each, billed only if you use them. Every feature is also available on its own.",
   },
   {
     question: "How long does it take?",

@@ -117,6 +117,7 @@ export function Footer() {
                     className="-my-[3px] inline-flex items-center py-[3px] text-ink hover:underline"
                   >
                     WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </dd>
               </div>
@@ -190,6 +191,7 @@ export function Footer() {
                       className={`${linkCls} inline-flex items-center gap-2`}
                     >
                       <SocialIcon name={s.key} /> {s.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}
@@ -220,6 +222,7 @@ export function Footer() {
                       className="mt-2 block text-[13px] text-muted-foreground hover:text-ink hover:underline"
                     >
                       {site.address}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </>
                 )}

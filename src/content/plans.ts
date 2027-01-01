@@ -17,7 +17,7 @@ const all: Plan[] = [
     id: "starter",
     name: "Starter",
     audience: "For small businesses",
-    setup: "from $499",
+    setup: "$299",
     monthly: "Optional $19/month care (hosting, updates)",
     includes: ["Website", "Online booking", "Booking emails"],
     timeline: "Live in 1 to 2 weeks",
@@ -26,8 +26,8 @@ const all: Plan[] = [
     id: "growth",
     name: "Growth",
     audience: "For growing businesses",
-    setup: "from $999",
-    monthly: "from $149/month, includes 300 AI call minutes",
+    setup: "$0",
+    monthly: "$149/month, includes 300 AI call minutes",
     includes: [
       "Everything in Starter",
       "AI website chatbot",
@@ -55,4 +55,4 @@ const all: Plan[] = [
 
 export const plans = visible(all, ["name", "audience", "setup", "monthly", "includes", "timeline"]);
 export const plansNote =
-  "Extra call minutes $0.20/min, billed only if used. Every feature is also available on its own.";
+  "Extra call minutes $0.35/min, billed only if used. Every feature is also available on its own.";

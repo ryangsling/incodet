@@ -196,8 +196,8 @@ export function Hero() {
 
         <div className="animate-hero-subtitle mt-5 max-w-[640px] sm:mt-6">
           <p className="type-body font-normal text-[16px] leading-relaxed text-white/90 drop-shadow-[0_1px_8px_rgba(0,0,0,0.75)] text-balance sm:text-[18px]">
-            High-converting booking websites with built-in CRM and 24/7 AI voice calling agents for
-            local service businesses in the UK, US, Canada &amp; Australia.
+            Booking websites and 24/7 AI voice calling agents for septic, plumbing, roofing, and
+            HVAC companies in the US.
           </p>
         </div>
 

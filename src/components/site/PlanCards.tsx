@@ -47,7 +47,7 @@ export function PlanCards() {
                   f ? "text-on-dark-muted" : "text-muted-foreground",
                 )}
               >
-                setup
+                one-time setup
               </p>
               <p className={cn("mt-4 type-small font-medium", f ? "text-on-dark" : "text-ink")}>
                 {p.monthly}
@@ -77,6 +77,7 @@ export function PlanCards() {
                 to="/booking"
                 search={{ plan: p.id }}
                 variant={f ? "primary-inverted" : "primary"}
+                aria-label={`Book a Free Call, ${p.name} plan`}
                 className="mt-5 w-full"
               >
                 Book a Free Call

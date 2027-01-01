@@ -152,7 +152,7 @@ export function IndustryPage({ slug }: { slug: string }) {
                 </span>
               </div>
               <p className="mt-6 type-body text-on-dark">
-                from $999 setup, from $149/month, includes 300 AI call minutes
+                $0 setup, $149/month, includes 300 AI call minutes
               </p>
               <PillLink to="/pricing" variant="primary-inverted" className="mt-8">
                 See all plans <ArrowRight aria-hidden className="size-4" />

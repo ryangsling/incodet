@@ -45,7 +45,7 @@ export function SocialRow({
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={s.label}
+            aria-label={`${s.label} (opens in a new tab)`}
             className={`flex size-11 items-center justify-center rounded-full border transition-colors hover:bg-bg-soft ${ring}`}
           >
             <SocialIcon name={s.key} />

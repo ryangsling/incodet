@@ -49,7 +49,7 @@ function TermsPage() {
             <>
               <p>Our plans have a one-time setup fee and a monthly fee. All prices are in USD.</p>
               <p>
-                Extra AI call minutes cost $0.20 per minute and are billed only if you use them.
+                Extra AI call minutes cost $0.35 per minute and are billed only if you use them.
               </p>
             </>
           ),

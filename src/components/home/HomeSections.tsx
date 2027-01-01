@@ -47,6 +47,7 @@ function ExternalPill({
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={pillButton({ variant })}>
       {children}
+      <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );
 }
@@ -63,7 +64,7 @@ export function WhoWeAre() {
 const facts = [
   { big: "24/7", label: "AI answers your calls" },
   { big: "1 to 2 weeks", label: "Starter websites launch" },
-  { big: "From $499", label: "One-time setup" },
+  { big: "$149/month", label: "Growth plan" },
   { big: "300 minutes", label: "AI calls included on Growth" },
 ];
 
@@ -71,7 +72,7 @@ export function FactsRow() {
   return (
     <section aria-label="Key facts" className="bg-background pb-[72px] md:pb-[120px]">
       <div className="container-site">
-        <ul className="grid grid-cols-2 border-t border-l border-border md:grid-cols-4">
+        <ul className="grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 md:grid-cols-4">
           {facts.map((f, i) => (
             <Reveal
               as="li"

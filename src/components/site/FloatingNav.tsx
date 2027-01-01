@@ -281,6 +281,7 @@ function MenuOverlay({ onClose }: { onClose: () => void }) {
                     className="-my-[3px] inline-flex items-center py-[3px] text-ink hover:underline"
                   >
                     Message us on WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </dd>
               </div>

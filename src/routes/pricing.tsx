@@ -175,7 +175,7 @@ function PricingPage() {
 
       <Section theme="soft">
         <SectionHeading title="Extra call minutes">
-          Growth includes 300 AI call minutes a month. Extra minutes cost $0.20 each, billed only if
+          Growth includes 300 AI call minutes a month. Extra minutes cost $0.35 each, billed only if
           you use them.
         </SectionHeading>
       </Section>

@@ -83,19 +83,12 @@ export const services: Service[] = [
     images: [
       "western-cars-brighton",
       "northpoint-dental",
-      "summit-ridge-roofing",
       "gm-taxis-lewes",
       "barkers-executive",
       "humandata-labs",
       "a1-airport-cars",
     ],
-    related: [
-      "western-cars-brighton",
-      "northpoint-dental",
-      "summit-ridge-roofing",
-      "gm-taxis-lewes",
-      "barkers-executive",
-    ],
+    related: ["western-cars-brighton", "northpoint-dental", "gm-taxis-lewes", "barkers-executive"],
     comparison: true,
   },
   {
@@ -139,7 +132,7 @@ export const services: Service[] = [
         "Instant owner alerts",
         "Sends concise call summaries and urgent flags via email or WhatsApp.",
       ],
-      ["Pay for what you use", "300 minutes a month on Growth, extra minutes $0.20 only if used."],
+      ["Pay for what you use", "300 minutes a month on Growth, extra minutes $0.35 only if used."],
     ]),
     faq: questions([
       [
@@ -159,9 +152,9 @@ export const services: Service[] = [
         "The Growth plan, with the calling agent and website CRM integration, goes live in 2 to 3 weeks.",
       ],
     ]),
-    images: ["summit-ridge-roofing", "bloom-studio"],
+    images: ["western-cars-brighton", "bloom-studio"],
     ui: "call",
-    related: ["summit-ridge-roofing", "northpoint-dental", "bloom-studio"],
+    related: ["northpoint-dental", "bloom-studio"],
   },
   {
     id: "ai-chatbot",
@@ -211,7 +204,7 @@ export const services: Service[] = [
     ]),
     images: ["northpoint-dental", "bloom-studio"],
     ui: "chat",
-    related: ["northpoint-dental", "summit-ridge-roofing", "bloom-studio"],
+    related: ["northpoint-dental", "bloom-studio"],
   },
   {
     id: "app-development",

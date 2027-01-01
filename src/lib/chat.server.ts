@@ -32,8 +32,8 @@ Services:
 2. Custom software and SaaS platforms: CRMs, content platforms, client portals, booking systems, mobile app development (iOS and Android), UI/UX and product design, business automation, social media growth, and systems for medical and education businesses.
 Markets served: USA, UK, Canada, Australia, and Europe.
 Pricing: All prices are in USD, with no lock-in contracts, and every feature is available on its own or as a plan:
-- Starter (for small businesses): from $499 one-time setup, optional $19/month care for hosting and updates. Includes website, online booking, and booking emails.
-- Growth (for growing businesses): from $999 one-time setup, from $149/month (includes 300 AI call minutes a month; extra minutes are $0.20/minute billed only if used). Includes everything in Starter, AI website chatbot, 24/7 AI calling agent, and owner alerts by email and WhatsApp.
+- Starter (for small businesses): $299 one-time setup, optional $19/month care for hosting and updates. Includes website, online booking, and booking emails.
+- Growth (for growing businesses): $0 one-time setup, $149/month (includes 300 AI call minutes a month; extra minutes are $0.35/minute billed only if used). Includes everything in Starter, AI website chatbot, 24/7 AI calling agent, and owner alerts by email and WhatsApp.
 - Scale (for established businesses): from $3,499 one-time setup, from $299/month. Includes multi-page or SaaS-level platforms, AI automation, client dashboards, and custom integrations. Custom software quotes depend on scope after a free call.
 Timelines: Starter websites go live in 1 to 2 weeks, Growth launches in 2 to 3 weeks, and Scale or custom mobile/software projects take 4 to 8 weeks.
 Process: 1) Discovery Call (free 30-minute chat) > 2) Plan & Design (feature list, screen designs, fixed quote) > 3) Build & Connect (weekly demos, booking and AI setup) > 4) Launch & Care (end-to-end testing, launch, ongoing support).

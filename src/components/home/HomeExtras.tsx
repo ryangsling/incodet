@@ -394,7 +394,7 @@ function DiamondClusterIcon({ className }: { className?: string }) {
 }
 
 export function WorkCarousel() {
-  const items = showcase;
+  const items = showcase.filter((c) => c.badge !== "Demo");
   const reduced = usePrefersReducedMotion();
   const wideDesktop = useMediaQuery("(min-width: 1440px)");
   const desktop = useMediaQuery("(min-width: 992px)");
@@ -947,6 +947,7 @@ export function WorkCarousel() {
                     href={it.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`View ${it.name} project (opens in a new tab)`}
                     tabIndex={isActive ? 0 : -1}
                     onPointerEnter={() => setOverButton(true)}
                     onPointerLeave={() => setOverButton(false)}
@@ -969,7 +970,6 @@ export function WorkCarousel() {
                         <DiamondClusterIcon className="size-4 sm:size-[18px]" />
                       </span>
                     </span>
-                    <span className="sr-only">(opens in a new tab)</span>
                   </a>
                 </div>
               </li>
@@ -1052,7 +1052,7 @@ function UsageUI({ tone = "light" }: { tone?: "light" | "dark" }) {
         <div className={cn("h-full w-[62%] rounded-full", dark ? "bg-on-dark" : "bg-ink")} />
       </div>
       <p className={cn("mt-3 type-small", dark ? "text-on-dark-muted" : "text-body")}>
-        Extra minutes $0.20, only if used
+        Extra minutes $0.35, only if used
       </p>
     </div>
   );
@@ -1081,7 +1081,7 @@ const callCards = [
   },
   {
     title: "You pay for what you use",
-    body: "Growth includes 300 AI call minutes a month. Extra minutes are $0.20, only if used.",
+    body: "Growth includes 300 AI call minutes a month. Extra minutes are $0.35, only if used.",
     ui: UsageUI,
   },
 ];

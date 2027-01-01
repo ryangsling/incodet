@@ -67,6 +67,7 @@ export function BookingSection() {
             >
               <MessageCircle aria-hidden className="size-4" />
               WhatsApp
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a href={site.phoneHref} className={pillButton({ variant: "secondary" })}>
               <Phone aria-hidden className="size-4" />

@@ -18,12 +18,13 @@ import {
   FloatingProjects,
   WorkCarousel,
 } from "@/components/home/HomeExtras";
+import { TradeDemos } from "@/components/home/TradeDemos";
 import { ScrollProcess } from "@/components/home/ScrollProcess";
 import { BookingSection } from "@/components/site/BookingSection";
 
 const title = "Incodet | Your Business Never Sleeps";
 const description =
-  "AI agents that answer calls, book appointments and reply to customers, plus custom software built for your business.";
+  "Booking websites and 24/7 AI voice calling agents for septic, plumbing, roofing, and HVAC companies in the US.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -40,6 +41,7 @@ function Index() {
       <Hero />
       <IndustriesStrip />
       <FloatingProjects />
+      <TradeDemos />
       <WorkCarousel />
       <WhoWeAre />
       <FactsRow />

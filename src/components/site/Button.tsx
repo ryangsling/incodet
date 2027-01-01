@@ -39,18 +39,21 @@ export function PillLink({
   size,
   onClick,
   search,
+  "aria-label": ariaLabel,
 }: {
   to: string;
   children: ReactNode;
   className?: string;
   onClick?: () => void;
   search?: Record<string, string>;
+  "aria-label"?: string;
 } & V) {
   return (
     <Link
       to={to}
       search={search as never}
       onClick={onClick}
+      aria-label={ariaLabel}
       className={cn(pillButton({ variant, size }), className)}
     >
       {children}

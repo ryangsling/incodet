@@ -76,12 +76,12 @@ describe("service rules", () => {
         ?.answer,
     ).toContain("1 to 2 weeks");
   });
-  it("keeps Growth at 300 included minutes and $0.20 extras only if used", () => {
+  it("keeps Growth at 300 included minutes and $0.35 extras only if used", () => {
     const body = getService("ai-calling-agent").features.find(
       (f) => f.title === "Pay for what you use",
     )?.body;
     expect(body).toContain("300 minutes a month on Growth");
-    expect(body).toContain("$0.20 only if used");
+    expect(body).toContain("$0.35 only if used");
   });
   it("keeps Growth setup at 2 to 3 weeks", () => {
     expect(
