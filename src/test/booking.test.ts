@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { booking, budgets, deliveryTimes, projectTypes, quickPickZones } from "@/config/booking";
+import {
+  booking,
+  budgets,
+  deliveryTimes,
+  projectTypes,
+  quickPickZones,
+  trades,
+} from "@/config/booking";
 import {
   bookingFields,
   bookingPayload,
@@ -10,6 +17,7 @@ import {
   googleCalendarLink,
   bookingIcs,
   timeGroup,
+  tradePreselection,
   validSlot,
   validTimezone,
   zoneCity,
@@ -210,5 +218,32 @@ describe("booking form payload and multi-region zones", () => {
         visitor_timezone: "Invalid/Zone",
       }).success,
     ).toBe(false);
+  });
+
+  it("exposes the five trade options and defaults trade to Other", () => {
+    expect(trades).toEqual(["Septic", "Plumbing", "Roofing", "HVAC", "Other"]);
+    const parsed = bookingFields.safeParse({
+      full_name: "Alex Morgan",
+      company_name: "Northside Septic",
+      company_email: "alex@northsideseptic.com",
+      phone: "+1 512 555 0199",
+      project_type: "Website + AI agent",
+      budget: "$1,000 to $3,500",
+      delivery_time: "2 to 4 weeks",
+      message: "Looking for a booking website and 24/7 AI phone agent.",
+    });
+    expect(parsed.success).toBe(true);
+    if (parsed.success) {
+      expect(parsed.data.trade).toBe("Other");
+    }
+  });
+
+  it("preselects trade from trade or service query params", () => {
+    expect(tradePreselection("septic", undefined)).toBe("Septic");
+    expect(tradePreselection(undefined, "hvac")).toBe("HVAC");
+    expect(tradePreselection("Plumbing", undefined)).toBe("Plumbing");
+    expect(tradePreselection(undefined, "roofing-website")).toBe("Roofing");
+    expect(tradePreselection("other", undefined)).toBe("Other");
+    expect(tradePreselection(undefined, undefined)).toBe("");
   });
 });

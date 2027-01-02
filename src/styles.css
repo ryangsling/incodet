@@ -185,13 +185,6 @@
   html {
     -webkit-text-size-adjust: 100%;
   }
-  html.intro-pending body {
-    background: #111111;
-  }
-  html.intro-pending #root,
-  html.intro-pending body > :not([data-intro-preloader]) {
-    visibility: hidden;
-  }
   body {
     background-color: var(--bg);
     color: var(--body);

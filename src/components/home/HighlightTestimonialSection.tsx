@@ -242,7 +242,7 @@ export function HighlightTestimonialSection({
             <mark
               ref={markRef}
               data-highlight
-              className={`rounded-sm bg-transparent bg-linear-to-r from-accent-from/20 to-accent-to/20 bg-left bg-no-repeat px-0.5 text-foreground [background-size:0%_100%] dark:from-accent-from/35 dark:to-accent-to/35 ${highlightClassName}`}
+              className={`rounded-sm bg-transparent bg-linear-to-r from-accent-from/20 to-accent-from/20 bg-left bg-no-repeat px-0.5 text-foreground [background-size:0%_100%] dark:from-accent-from/30 dark:to-accent-from/30 ${highlightClassName}`}
             >
               {parts.phrase}
             </mark>

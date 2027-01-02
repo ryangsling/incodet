@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { trades } from "@/config/booking";
 
 export const contactPlans = ["starter", "growth", "scale", "not_sure"] as const;
 export type ContactPlan = (typeof contactPlans)[number];
@@ -23,7 +24,8 @@ export const contactFields = z.object({
     .max(120, "Please keep this under 120 characters.")
     .optional()
     .default(""),
-  plan: z.enum(contactPlans),
+  plan: z.enum(contactPlans).default("not_sure"),
+  trade: z.enum(trades).optional().default("Other"),
   message: z
     .string()
     .trim()

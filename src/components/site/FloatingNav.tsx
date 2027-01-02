@@ -1,6 +1,6 @@
 import { industryIcon } from "./industryIcons";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { industryLinks, site } from "@/config/site";
 import { services } from "@/content/services";
@@ -13,8 +13,8 @@ export function FloatingNav() {
   const [pct, setPct] = useState(0);
   const [inverted, setInverted] = useState(false);
   const [open, setOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
-  const menuBtn = useRef<HTMLButtonElement>(null);
+  const desktopMenuBtn = useRef<HTMLButtonElement>(null);
+  const mobileMenuBtn = useRef<HTMLButtonElement>(null);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
@@ -28,12 +28,9 @@ export function FloatingNav() {
       raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setPct(max > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))) : 0);
-      const nav = navRef.current;
-      if (!nav) return;
-      const r = nav.getBoundingClientRect();
-      const y = r.top + r.height / 2;
+      const y = window.innerHeight - 36;
       const dark = darkSections.some((el) => {
-        if (!el.isConnected || nav.contains(el)) return false;
+        if (!el.isConnected) return false;
         const b = el.getBoundingClientRect();
         return b.top <= y && b.bottom >= y;
       });
@@ -66,16 +63,20 @@ export function FloatingNav() {
 
   const close = useCallback(() => {
     setOpen(false);
-    menuBtn.current?.focus();
+    if (window.matchMedia("(min-width: 768px)").matches) {
+      desktopMenuBtn.current?.focus();
+    } else {
+      mobileMenuBtn.current?.focus();
+    }
   }, []);
 
   return (
     <>
-      <div className="pointer-events-none fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-[9100] flex justify-center md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))]">
+      {/* Desktop floating pill */}
+      <div className="pointer-events-none fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-[max(1rem,env(safe-area-inset-left))] z-[9100] hidden justify-center md:flex">
         <div
-          ref={navRef}
           className={cn(
-            "pointer-events-auto flex h-11 w-full max-w-[310px] items-center justify-between rounded-full pr-1.5 pl-3.5 shadow-pill transition-colors duration-500 md:w-[310px]",
+            "pointer-events-auto flex h-11 w-[310px] items-center justify-between rounded-full pr-1.5 pl-3.5 shadow-pill transition-colors duration-500",
             inverted ? "bg-background text-ink" : "bg-dark text-on-dark",
           )}
         >
@@ -94,7 +95,8 @@ export function FloatingNav() {
               className={cn("mr-1 h-4 w-px", inverted ? "bg-border" : "bg-on-dark/25")}
             />
             <button
-              ref={menuBtn}
+              ref={desktopMenuBtn}
+              type="button"
               onClick={() => setOpen(true)}
               aria-haspopup="dialog"
               aria-expanded={open}
@@ -108,6 +110,58 @@ export function FloatingNav() {
           </div>
         </div>
       </div>
+
+      {/* Mobile single bottom action bar */}
+      <nav
+        aria-label="Quick actions"
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-[9100] border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-colors duration-300 md:hidden",
+          inverted
+            ? "border-border bg-background/95 text-ink"
+            : "border-on-dark/15 bg-dark/95 text-on-dark",
+        )}
+      >
+        <div className="flex h-14 items-center gap-2 px-3">
+          <Link
+            to="/booking"
+            className={cn(
+              "inline-flex min-h-11 flex-1 items-center justify-center rounded-full px-4 text-[14px] font-medium transition-opacity hover:opacity-90",
+              inverted ? "bg-dark text-on-dark" : "bg-background text-ink",
+            )}
+          >
+            Book a call
+          </Link>
+          <a
+            href={site.phoneHref}
+            className={cn(
+              "inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3.5 text-[14px] font-medium transition-colors",
+              inverted
+                ? "border-border text-ink hover:bg-bg-soft"
+                : "border-on-dark/25 text-on-dark hover:bg-on-dark/10",
+            )}
+          >
+            <Phone aria-hidden className="size-4" />
+            <span>Call</span>
+          </a>
+          <button
+            ref={mobileMenuBtn}
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={open}
+            aria-label="Open menu"
+            className={cn(
+              "inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full border px-3 text-[14px] font-medium transition-colors",
+              inverted
+                ? "border-border text-ink hover:bg-bg-soft"
+                : "border-on-dark/25 text-on-dark hover:bg-on-dark/10",
+            )}
+          >
+            <Menu aria-hidden className="size-4" />
+            <span className="sr-only">Menu</span>
+          </button>
+        </div>
+      </nav>
       {open && <MenuOverlay onClose={close} />}
     </>
   );

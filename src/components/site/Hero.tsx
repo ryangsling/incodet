@@ -1,104 +1,42 @@
-import { Moon, Sun } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/use-motion";
 import { cn } from "@/lib/utils";
 import { Accent } from "./Accent";
 
-const DAY_VIDEO = "/videos/hero/hero-light-boomerang.mp4";
-const NIGHT_VIDEO = "/videos/hero/hero-dark-boomerang.mp4";
+const STAGE_W = 1920;
+const STAGE_H = 1072;
+const SCREEN_W = 480;
+const SCREEN_H = 336;
+// Computed homography mapping (0,0)-(480,336) onto the exact MacBook display corners in 1920x1072 hero stills
+const SCREEN_MATRIX =
+  "matrix3d(0.55606781, 0.05591408, 0, 0.00014398, 0.01211927, 0.40038723, 0, -0.00003607, 0, 0, 1, 0, 837.8, 637.4, 0, 1)";
 
-function GlassToggle({ mode, onToggle }: { mode: "day" | "dark"; onToggle: () => void }) {
-  const isDark = mode === "dark";
+const DEMO_SCREENS = [
+  { src: "/images/case-studies/western-cars-brighton.webp", label: "Western Cars Brighton" },
+  { src: "/images/case-studies/northpoint-dental.webp", label: "Northpoint Dental" },
+  { src: "/images/case-studies/bloom-studio.webp", label: "Bloom Studio" },
+  { src: "/images/case-studies/barkers-executive.webp", label: "Barkers Executive" },
+];
 
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={isDark}
-      aria-label={`Switch to ${isDark ? "day" : "night"} mode`}
-      onClick={onToggle}
-      suppressHydrationWarning
-      className={cn(
-        "group relative flex h-[52px] w-[152px] cursor-pointer items-center rounded-full p-1 select-none",
-        "transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-[1.03] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white",
-        "border border-white/30 bg-black/35 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_2px_rgba(255,255,255,0.2)]",
-      )}
-      style={{
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-      }}
-    >
-      {/* Label: "Dark" (visible on the left when in dark mode) */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute left-4.5 text-[15px] font-medium tracking-tight text-white transition-all duration-500 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]",
-          isDark ? "translate-x-0 opacity-100" : "pointer-events-none -translate-x-2 opacity-0",
-        )}
-      >
-        Dark
-      </span>
-
-      {/* Label: "Light" (visible on the right when in light mode) */}
-      <span
-        aria-hidden="true"
-        className={cn(
-          "absolute right-4.5 text-[15px] font-medium tracking-tight text-white transition-all duration-500 drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]",
-          !isDark ? "translate-x-0 opacity-100" : "pointer-events-none translate-x-2 opacity-0",
-        )}
-      >
-        Light
-      </span>
-
-      {/* Sliding Glass Lens Thumb */}
-      <div
-        suppressHydrationWarning
-        className={cn(
-          "relative flex size-[44px] items-center justify-center rounded-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          isDark
-            ? "translate-x-[98px] border border-white/40 bg-white/15 shadow-[0_4px_16px_rgba(0,0,0,0.4),inset_0_1px_2px_rgba(255,255,255,0.4)]"
-            : "translate-x-0 border border-white/60 bg-white/25 shadow-[0_4px_16px_rgba(0,0,0,0.25),inset_0_1px_2px_rgba(255,255,255,0.6)]",
-        )}
-        style={{
-          backdropFilter: "blur(24px) saturate(1.6)",
-          WebkitBackdropFilter: "blur(24px) saturate(1.6)",
-        }}
-      >
-        {isDark ? (
-          <Moon
-            aria-hidden="true"
-            className="size-5 fill-white/90 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.7)] transition-transform duration-500"
-          />
-        ) : (
-          <Sun
-            aria-hidden="true"
-            className="size-5 fill-amber-300/90 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.6)] transition-transform duration-500"
-          />
-        )}
-      </div>
-    </button>
-  );
-}
+const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export function Hero() {
   const reduced = usePrefersReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"day" | "dark">("day");
   const [isPulling, setIsPulling] = useState(false);
+  const [stageScale, setStageScale] = useState<number | null>(null);
+  const [activeScreen, setActiveScreen] = useState(0);
   const pullTimerRef = useRef<number | null>(null);
+  const switchTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     document.documentElement.dataset["heroMode"] = mode;
     window.dispatchEvent(new CustomEvent("hero-mode-change", { detail: mode }));
   }, [mode]);
 
-  useEffect(() => {
-    return () => {
-      if (pullTimerRef.current) window.clearTimeout(pullTimerRef.current);
-    };
-  }, []);
-
-  const toggleMode = () => {
+  const toggleMode = useCallback(() => {
     if (reduced) {
       setMode((prev) => (prev === "day" ? "dark" : "day"));
       return;
@@ -107,30 +45,48 @@ export function Hero() {
     setIsPulling(true);
 
     if (pullTimerRef.current) window.clearTimeout(pullTimerRef.current);
+    if (switchTimerRef.current) window.clearTimeout(switchTimerRef.current);
 
-    // Switch background halfway through pull
-    window.setTimeout(() => {
+    switchTimerRef.current = window.setTimeout(() => {
       setMode((prev) => (prev === "day" ? "dark" : "day"));
     }, 120);
 
-    // Release pull to activate return-easing physics bounce
     pullTimerRef.current = window.setTimeout(() => {
       setIsPulling(false);
     }, 280);
-  };
-
-  const dayVideoRef = useRef<HTMLVideoElement>(null);
-  const nightVideoRef = useRef<HTMLVideoElement>(null);
+  }, [reduced]);
 
   useEffect(() => {
-    if (mode === "day") {
-      nightVideoRef.current?.pause();
-      dayVideoRef.current?.play().catch(() => {});
-    } else {
-      dayVideoRef.current?.pause();
-      nightVideoRef.current?.play().catch(() => {});
-    }
-  }, [mode]);
+    const onToggle = () => toggleMode();
+    window.addEventListener("hero-mode-toggle", onToggle);
+    return () => {
+      window.removeEventListener("hero-mode-toggle", onToggle);
+      if (pullTimerRef.current) window.clearTimeout(pullTimerRef.current);
+      if (switchTimerRef.current) window.clearTimeout(switchTimerRef.current);
+    };
+  }, [toggleMode]);
+
+  useIsoLayoutEffect(() => {
+    const el = bgRef.current;
+    if (!el) return;
+    const measure = () => {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      setStageScale(Math.max(r.width / STAGE_W, r.height / STAGE_H));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduced) return;
+    const id = window.setInterval(() => {
+      setActiveScreen((prev) => (prev + 1) % DEMO_SCREENS.length);
+    }, 4200);
+    return () => window.clearInterval(id);
+  }, [reduced]);
 
   return (
     <section
@@ -138,53 +94,104 @@ export function Hero() {
       data-theme="dark"
       aria-labelledby="hero-title"
       suppressHydrationWarning
-      className="hero relative flex h-svh min-h-[640px] w-full items-center justify-center overflow-hidden bg-dark"
+      className="hero relative flex h-svh min-h-[640px] w-full items-start justify-center overflow-hidden bg-dark"
     >
-      {/* Blur overlays top and bottom per instruction */}
+      {/* Blur overlays top and bottom */}
       <div className="blur-overlay blur-overlay-top" />
       <div className="blur-overlay blur-overlay-bottom" />
 
-      {/* Hero background videos for Light and Dark modes with pull-down transition physics */}
+      {/* Locked Light/Dark hero scenes with perspective-aligned laptop demo screen */}
       <div
-        aria-hidden
+        ref={bgRef}
+        aria-hidden="true"
         suppressHydrationWarning
         className={cn("hero-bg bg-front origin-center overflow-hidden", isPulling && "pull-down")}
       >
-        <video
-          ref={dayVideoRef}
-          key="hero-video-day"
-          src={DAY_VIDEO}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          suppressHydrationWarning
-          poster="/images/hero/hero-bg.webp"
+        <img
+          src="/images/hero/hero-bg.webp"
+          alt=""
+          width={STAGE_W}
+          height={STAGE_H}
+          decoding="async"
+          fetchPriority="high"
           className={cn(
-            "pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out",
+            "pointer-events-none absolute inset-0 size-full object-cover object-center transition-opacity duration-500 ease-out",
             mode === "day" ? "opacity-100" : "opacity-0",
           )}
         />
-        <video
-          ref={nightVideoRef}
-          key="hero-video-night"
-          src={NIGHT_VIDEO}
-          loop
-          muted
-          playsInline
-          preload={mode === "dark" ? "metadata" : "none"}
-          suppressHydrationWarning
-          poster="/images/hero/hero-bg-night.webp"
+        <img
+          src="/images/hero/hero-bg-night.webp"
+          alt=""
+          width={STAGE_W}
+          height={STAGE_H}
+          decoding="async"
           className={cn(
-            "pointer-events-none absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out",
+            "pointer-events-none absolute inset-0 size-full object-cover object-center transition-opacity duration-500 ease-out",
             mode === "dark" ? "opacity-100" : "opacity-0",
           )}
         />
+
+        {/* Perspective-locked screen preview matching object-cover scale of the hero images */}
+        <div
+          data-hero-laptop-stage
+          className={cn(
+            "pointer-events-none absolute top-1/2 left-1/2 origin-center transition-opacity duration-300",
+            stageScale ? "opacity-100" : "opacity-0",
+          )}
+          style={{
+            width: `${STAGE_W}px`,
+            height: `${STAGE_H}px`,
+            transform: `translate(-50%, -50%) scale(${stageScale ?? 1})`,
+          }}
+        >
+          <div
+            data-hero-laptop-screen
+            className="absolute top-0 left-0 overflow-hidden rounded-[6px] bg-white shadow-[inset_0_0_8px_rgba(0,0,0,0.22)]"
+            style={{
+              width: `${SCREEN_W}px`,
+              height: `${SCREEN_H}px`,
+              transformOrigin: "0 0",
+              transform: SCREEN_MATRIX,
+            }}
+          >
+            {DEMO_SCREENS.map((screen, idx) => {
+              const isActive = idx === activeScreen;
+              return (
+                <img
+                  key={screen.src}
+                  src={screen.src}
+                  alt=""
+                  width={1440}
+                  height={900}
+                  decoding="async"
+                  className={cn(
+                    "absolute inset-0 size-full object-cover object-top transition-all duration-700 ease-out",
+                    isActive ? "opacity-100" : "opacity-0",
+                    mode === "dark" && "brightness-[0.88] contrast-[1.05]",
+                  )}
+                  style={{
+                    transform:
+                      !reduced && isActive
+                        ? "scale(1.04) translateY(-1%)"
+                        : "scale(1) translateY(0)",
+                  }}
+                />
+              );
+            })}
+            {/* Subtle glass reflection sheen across laptop display */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 42%, rgba(0,0,0,0.06) 100%)",
+              }}
+            />
+          </div>
+        </div>
       </div>
 
-      {/* Centered Minimal Content */}
-      <div className="container-site relative z-10 flex flex-col items-center px-4 pt-16 pb-12 text-center sm:pt-20 sm:pb-16 md:pt-24 md:pb-20">
+      {/* Upper-center copy kept clear of the laptop screen */}
+      <div className="container-site relative z-10 flex flex-col items-center px-4 pt-28 text-center sm:pt-32 md:pt-36 lg:pt-40">
         <h1
           id="hero-title"
           className="type-h1 animate-hero-title max-w-[880px] font-medium tracking-tight text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.75)] lg:text-[76px] lg:leading-[1.06]"
@@ -199,11 +206,6 @@ export function Hero() {
             Booking websites and 24/7 AI voice calling agents for septic, plumbing, roofing, and
             HVAC companies in the US.
           </p>
-        </div>
-
-        {/* Glass Toggle for Day and Night mode - placed slightly below laptop */}
-        <div className="animate-hero-edges mt-24 translate-y-3 sm:mt-32 sm:translate-y-4 md:mt-40 md:translate-y-6 lg:mt-48 xl:mt-52">
-          <GlassToggle mode={mode} onToggle={toggleMode} />
         </div>
       </div>
     </section>

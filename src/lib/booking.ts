@@ -1,6 +1,6 @@
 import { currentZone } from "./timezones";
 import { z } from "zod";
-import { booking, budgets, deliveryTimes, projectTypes } from "@/config/booking";
+import { booking, budgets, deliveryTimes, projectTypes, trades } from "@/config/booking";
 
 export function validTimezone(zone: string) {
   try {
@@ -15,6 +15,7 @@ export const bookingFields = z.object({
   company_name: z.string().trim().min(2, "Please enter your company name.").max(120),
   company_email: z.string().trim().email("Please enter a valid company email.").max(255),
   phone: z.string().trim().max(40).default(""),
+  trade: z.enum(trades).default("Other"),
   project_type: z.enum(projectTypes),
   budget: z.enum(budgets),
   delivery_time: z.enum(deliveryTimes),
@@ -124,6 +125,19 @@ export function timeGroup(start: string, zone: string): (typeof timeGroups)[numb
         ? "Evening"
         : "Night";
 }
+export function tradePreselection(trade = "", service = ""): (typeof trades)[number] | "" {
+  const candidates = [trade, service];
+  for (const raw of candidates) {
+    const v = raw.trim().toLowerCase();
+    if (!v) continue;
+    if (v.includes("septic")) return "Septic";
+    if (v.includes("plumb")) return "Plumbing";
+    if (v.includes("roof")) return "Roofing";
+    if (v.includes("hvac") || v.includes("heating") || v.includes("cooling")) return "HVAC";
+    if (v === "other") return "Other";
+  }
+  return "";
+}
 export function bookingPreselection(
   plan = "",
   service = "",
@@ -141,19 +155,21 @@ export function bookingPreselection(
   };
   const project_type =
     types[service] ??
-    (plan === "starter"
+    (plan === "starter" || plan === "website"
       ? "Booking website"
-      : plan === "growth"
-        ? "Website + AI agent"
-        : plan === "scale"
-          ? "Custom software or SaaS"
-          : "Not sure yet");
+      : plan === "ai-agent"
+        ? "24/7 AI calling agent"
+        : plan === "growth" || plan === "website-ai-agent"
+          ? "Website + AI agent"
+          : plan === "scale"
+            ? "Custom software or SaaS"
+            : "Not sure yet");
   return {
     project_type,
     budget:
-      plan === "starter"
+      plan === "starter" || plan === "website"
         ? "$500 to $1,000"
-        : plan === "growth"
+        : plan === "growth" || plan === "ai-agent" || plan === "website-ai-agent"
           ? "$1,000 to $3,500"
           : plan === "scale"
             ? "$3,500 to $10,000"

@@ -35,6 +35,7 @@ export const submitContact = createServerFn({ method: "POST" })
         };
       }
 
+      const storedMessage = `Trade: ${d.trade}\n\n${d.message}`;
       const { data: row, error } = await supabaseAdmin
         .from("contact_messages")
         .insert({
@@ -42,7 +43,7 @@ export const submitContact = createServerFn({ method: "POST" })
           email: d.email,
           business_name: d.business_name || null,
           plan: d.plan,
-          message: d.message,
+          message: storedMessage,
           source_page: d.source_page,
         })
         .select("id")
@@ -61,6 +62,7 @@ export const submitContact = createServerFn({ method: "POST" })
         `Name: ${d.name}`,
         `Email: ${d.email}`,
         `Business: ${d.business_name || "Not given"}`,
+        `Trade: ${d.trade}`,
         `Plan: ${planLabels[d.plan]}`,
         `Page: ${d.source_page}`,
         "",

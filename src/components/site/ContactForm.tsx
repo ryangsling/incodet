@@ -2,18 +2,15 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Loader2 } from "lucide-react";
 import { site } from "@/config/site";
-import {
-  contactFields,
-  contactPlans,
-  isPlan,
-  planLabels,
-  type ContactPlan,
-} from "@/lib/contact-schema";
+import { trades } from "@/config/booking";
+import { tradePreselection } from "@/lib/booking";
+import { contactFields } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
 import { PillButton } from "./Button";
 import { cn } from "@/lib/utils";
 
-type Errors = Partial<Record<"name" | "email" | "business_name" | "plan" | "message", string>>;
+type Trade = (typeof trades)[number];
+type Errors = Partial<Record<"name" | "email" | "business_name" | "trade" | "message", string>>;
 
 const inputCls =
   "w-full rounded-2xl border border-[#CFCFCF] bg-background px-4 py-3 text-[16px] text-ink outline-none transition-shadow focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2";
@@ -22,13 +19,17 @@ export function ContactForm({ sourcePage, className }: { sourcePage: string; cla
   const id = useId();
   const submit = useServerFn(submitContact);
   const renderedAt = useRef(Date.now());
-  const [plan, setPlan] = useState<ContactPlan>("not_sure");
+  const [trade, setTrade] = useState<Trade | "">("");
   const [errors, setErrors] = useState<Errors>({});
   const [state, setState] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search).get("plan");
-    if (isPlan(p) && p !== "not_sure") setPlan(p);
+    const params = new URLSearchParams(window.location.search);
+    const preset = tradePreselection(
+      params.get("trade") ?? undefined,
+      params.get("service") ?? undefined,
+    );
+    if (preset) setTrade(preset);
     renderedAt.current = Date.now();
   }, []);
 
@@ -39,16 +40,22 @@ export function ContactForm({ sourcePage, className }: { sourcePage: string; cla
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       business_name: String(fd.get("business_name") ?? ""),
-      plan,
+      plan: "not_sure" as const,
+      trade: trade || undefined,
       message: String(fd.get("message") ?? ""),
     };
-    const parsed = contactFields.safeParse(values);
+    const next: Errors = {};
+    if (!trade) {
+      next.trade = "Please pick your trade.";
+    }
+    const parsed = contactFields.safeParse({ ...values, trade: trade || "Other" });
     if (!parsed.success) {
-      const next: Errors = {};
       for (const issue of parsed.error.issues) {
         const k = issue.path[0] as keyof Errors;
         next[k] ??= issue.message;
       }
+    }
+    if (Object.keys(next).length > 0) {
       setErrors(next);
       return;
     }
@@ -136,21 +143,23 @@ export function ContactForm({ sourcePage, className }: { sourcePage: string; cla
           {err("business_name")}
         </div>
         <div>
-          <label htmlFor={`${id}-plan`} className={label}>
-            Plan you are interested in
+          <label htmlFor={`${id}-trade`} className={label}>
+            Which trade?
           </label>
           <select
-            {...field("plan")}
-            value={plan}
-            onChange={(e) => setPlan(e.target.value as ContactPlan)}
+            {...field("trade")}
+            value={trade}
+            onChange={(e) => setTrade(e.target.value as Trade | "")}
             className={inputCls}
           >
-            {contactPlans.map((p) => (
-              <option key={p} value={p}>
-                {planLabels[p]}
+            <option value="">Choose your trade</option>
+            {trades.map((t) => (
+              <option key={t} value={t}>
+                {t}
               </option>
             ))}
           </select>
+          {err("trade")}
         </div>
         <div className="md:col-span-2">
           <label htmlFor={`${id}-message`} className={label}>
@@ -181,6 +190,7 @@ export function ContactForm({ sourcePage, className }: { sourcePage: string; cla
             className="font-medium underline underline-offset-4"
           >
             WhatsApp
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           .
         </p>

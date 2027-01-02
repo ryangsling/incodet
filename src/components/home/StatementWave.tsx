@@ -117,18 +117,20 @@ export function StatementWave() {
     <div>
       <section ref={root} className="statement-wave bg-background" aria-labelledby="who-title">
         <div className="container-site mx-auto text-center">
-          <span data-wave-label className="inline-block">
+          <h2 id="who-title" data-wave-label className="inline-block">
             <PillBadge>How Incodet works</PillBadge>
-          </span>
-          <h2 id="who-title" className="sr-only">
-            How Incodet works
           </h2>
           <div className="wave-layout relative mx-auto mt-8">
             <p className="sr-only">{sentence}</p>
-            <p data-wave-paragraph aria-hidden="true" className="wave-paragraph">
+            <p
+              data-wave-paragraph
+              aria-hidden="true"
+              role="presentation"
+              className="wave-paragraph"
+            >
               {sentence.split(" ").map((word, i) => (
                 <Fragment key={i}>
-                  <span data-wave-word className="inline-block">
+                  <span data-wave-word aria-hidden="true" className="inline-block">
                     {word}
                   </span>{" "}
                 </Fragment>

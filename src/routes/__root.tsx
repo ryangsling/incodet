@@ -21,7 +21,6 @@ import { CookieConsent } from "@/components/site/CookieConsent";
 import { supabase } from "@/integrations/supabase/client";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import { ChatWidget } from "@/components/site/ChatWidget";
-import { IntroPreloader } from "@/components/site/IntroPreloader";
 
 function NotFoundComponent() {
   return (
@@ -138,12 +137,6 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head suppressHydrationWarning>
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `try{if(location.pathname!=='/deck'&&location.pathname!=='/septic'&&!location.pathname.startsWith('/septic/')&&location.pathname!=='/hvac'&&!location.pathname.startsWith('/hvac/')&&location.pathname!=='/plumbing'&&!location.pathname.startsWith('/plumbing/')&&location.pathname!=='/roofing'&&!location.pathname.startsWith('/roofing/')&&!sessionStorage.getItem('incodet_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-pending');}catch(e){}`,
-          }}
-        />
         <HeadContent />
         <script
           suppressHydrationWarning
@@ -174,12 +167,6 @@ function RootComponent() {
   const hideSiteChrome = isDeck || isSeptic || isHvac || isPlumbing || isRoofing;
 
   useEffect(() => {
-    if (hideSiteChrome) {
-      document.documentElement.classList.remove("intro-pending");
-    }
-  }, [hideSiteChrome]);
-
-  useEffect(() => {
     try {
       const { data } = supabase.auth.onAuthStateChange((event) => {
         if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
@@ -195,7 +182,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {!hideSiteChrome && <IntroPreloader />}
       {!hideSiteChrome && <SmoothScroll />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a

@@ -15,9 +15,11 @@ const expect = [
 export function BookPageContent({
   plan,
   service,
+  trade,
 }: {
   plan?: string | undefined;
   service?: string | undefined;
+  trade?: string | undefined;
 }) {
   return (
     <>
@@ -50,6 +52,7 @@ export function BookPageContent({
                     className={pillButton()}
                   >
                     <MessageCircle aria-hidden className="size-4" /> WhatsApp
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   <a href={site.phoneHref} className={pillButton({ variant: "secondary" })}>
                     <Phone aria-hidden className="size-4" /> {site.phoneDisplay}
@@ -59,12 +62,12 @@ export function BookPageContent({
             </div>
           </Reveal>
           <Reveal delay={80}>
-            <BookingWidget plan={plan ?? ""} service={service ?? ""} />
+            <BookingWidget plan={plan ?? ""} service={service ?? ""} trade={trade ?? ""} />
           </Reveal>
         </div>
       </section>
 
-      <Section>
+      <Section id="prefer-to-write">
         <SectionHeading title="Prefer to write?" />
         <Reveal className="mx-auto mt-12 max-w-3xl">
           <ContactForm sourcePage="booking" />

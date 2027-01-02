@@ -45,3 +45,4 @@ export const deliveryTimes = [
   "2 months or more",
   "Flexible",
 ] as const;
+export const trades = ["Septic", "Plumbing", "Roofing", "HVAC", "Other"] as const;

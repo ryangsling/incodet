@@ -1,7 +1,18 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronLeft, ChevronRight, ArrowLeft, CalendarPlus, Download, Check } from "lucide-react";
-import { booking, budgets, deliveryTimes, projectTypes } from "@/config/booking";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowLeft,
+  CalendarPlus,
+  Download,
+  Check,
+  MessageCircle,
+  Phone,
+  Mail,
+} from "lucide-react";
+import { booking, trades } from "@/config/booking";
+import { site } from "@/config/site";
 import {
   bookingFields,
   bookingIcs,
@@ -13,6 +24,7 @@ import {
   horizon,
   timeGroup,
   timeGroups,
+  tradePreselection,
   zoneCity,
   zoneLabel,
   type BookingFields,
@@ -25,18 +37,28 @@ import { cn } from "@/lib/utils";
 
 const inputClass =
   "w-full min-w-0 rounded-md border border-ink/40 bg-background px-3 py-3 text-[16px] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-const defaultFields: BookingFields = {
+type FormFields = Omit<BookingFields, "trade"> & { trade: BookingFields["trade"] | "" };
+const defaultFields: FormFields = {
   full_name: "",
   company_name: "",
   company_email: "",
   phone: "",
+  trade: "",
   project_type: "Not sure yet",
   budget: "Under $500",
   delivery_time: "Flexible",
   message: "",
 };
 
-export function BookingWidget({ plan = "", service = "" }: { plan?: string; service?: string }) {
+export function BookingWidget({
+  plan = "",
+  service = "",
+  trade = "",
+}: {
+  plan?: string;
+  service?: string;
+  trade?: string;
+}) {
   const [now, setNow] = useState<number | null>(null);
   const [zone, setZone] = useState("UTC");
   const [detected, setDetected] = useState("UTC");
@@ -45,17 +67,20 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
   const [slot, setSlot] = useState("");
   const [group, setGroup] = useState<(typeof timeGroups)[number]>("Morning");
   const [step, setStep] = useState(1);
-  const [fields, setFields] = useState<BookingFields>({
+  const [fields, setFields] = useState<FormFields>({
     ...defaultFields,
     ...bookingPreselection(plan, service),
+    trade: tradePreselection(trade, service),
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [taken, setTaken] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmationId, setConfirmationId] = useState("");
   const renderedAt = useRef(0);
+  const reqIdRef = useRef(0);
   const honeypot = useRef<HTMLInputElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const submit = useServerFn(submitBooking);
@@ -73,25 +98,35 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
-    setFields((f) => ({ ...f, ...bookingPreselection(plan, service) }));
-  }, [plan, service]);
+    setFields((f) => ({
+      ...f,
+      ...bookingPreselection(plan, service),
+      trade: tradePreselection(trade, service) || f.trade,
+    }));
+  }, [plan, service, trade]);
   // availability comes from useServerFn, which returns a stable callback, so refresh is stable too.
   const refresh = useCallback(
     async (instant: number) => {
+      const reqId = ++reqIdRef.current;
       setLoaded(false);
-      setError("");
+      setAvailabilityError("");
       try {
-        setTaken(
-          await availability({
-            data: {
-              start: new Date(instant).toISOString(),
-              end: new Date(horizon(instant) + 86400_000).toISOString(),
-            },
-          }),
-        );
-        setLoaded(true);
+        const res = await availability({
+          data: {
+            start: new Date(instant).toISOString(),
+            end: new Date(horizon(instant) + 86400_000).toISOString(),
+          },
+        });
+        if (reqId !== reqIdRef.current) return;
+        if (res.ok) {
+          setTaken(res.taken);
+          setLoaded(true);
+        } else {
+          setAvailabilityError(res.error);
+        }
       } catch {
-        setError("Could not load available times. Please try again.");
+        if (reqId !== reqIdRef.current) return;
+        setAvailabilityError("Could not load available times right now.");
       }
     },
     [availability],
@@ -149,7 +184,12 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
   async function confirm(event: React.FormEvent) {
     event.preventDefault();
     setError("");
-    const parsed = bookingFields.safeParse(fields);
+    if (!fields.trade) {
+      setErrors({ trade: "Please select your trade." });
+      requestAnimationFrame(() => document.getElementById("booking-trade")?.focus());
+      return;
+    }
+    const parsed = bookingFields.safeParse({ ...fields, trade: fields.trade });
     if (!parsed.success) {
       const messages: Record<string, string> = {};
       parsed.error.issues.forEach((i) => {
@@ -201,7 +241,11 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
     link.click();
     URL.revokeObjectURL(url);
   }
-  function field(name: keyof BookingFields, label: string, type = "text") {
+  function field(
+    name: "full_name" | "company_name" | "company_email" | "phone",
+    label: string,
+    type = "text",
+  ) {
     return (
       <label className="block min-w-0 type-small font-medium text-ink">
         {label}
@@ -345,11 +389,68 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
                 })}
               </div>
               {!loaded && (
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  {error ? (
-                    <Button variant="outline" onClick={() => void refresh(Date.now())}>
-                      Retry loading times
-                    </Button>
+                <div className="mt-4">
+                  {availabilityError ? (
+                    <div
+                      role="alert"
+                      className="rounded-2xl border border-border bg-bg-soft p-4 text-ink"
+                    >
+                      <p className="type-small font-medium text-destructive">{availabilityError}</p>
+                      <p className="mt-1.5 type-small text-muted-foreground">
+                        You can retry, or book directly with us right now:
+                      </p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          className="min-h-10"
+                          onClick={() => void refresh(Date.now())}
+                        >
+                          Retry loading times
+                        </Button>
+                        <a
+                          href={site.whatsapp}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn(pillButton({ size: "sm" }), "min-h-10")}
+                        >
+                          <MessageCircle aria-hidden className="size-4" />
+                          WhatsApp
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                        <a
+                          href={site.phoneHref}
+                          className={cn(
+                            pillButton({ variant: "secondary", size: "sm" }),
+                            "min-h-10",
+                          )}
+                        >
+                          <Phone aria-hidden className="size-4" />
+                          Call us
+                        </a>
+                        <a
+                          href={`mailto:${site.email}?subject=Book%20a%20Free%20Call`}
+                          className={cn(
+                            pillButton({ variant: "secondary", size: "sm" }),
+                            "min-h-10",
+                          )}
+                        >
+                          <Mail aria-hidden className="size-4" />
+                          Email
+                        </a>
+                      </div>
+                      <p className="mt-3 type-small text-muted-foreground">
+                        Or send your details using the{" "}
+                        <a
+                          href="#prefer-to-write"
+                          className="font-medium text-ink underline underline-offset-4"
+                        >
+                          message form below
+                        </a>
+                        .
+                      </p>
+                    </div>
                   ) : (
                     <p role="status" className="type-small text-muted-foreground">
                       Loading available times…
@@ -452,55 +553,33 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
             {field("company_email", "Company email", "email")}
             {field("phone", "Phone (optional)", "tel")}
             <label className="block type-small font-medium">
-              Project type
+              Which trade?
               <select
-                id="booking-project_type"
-                value={fields.project_type}
+                id="booking-trade"
+                value={fields.trade}
                 onChange={(e) =>
                   setFields((f) => ({
                     ...f,
-                    project_type: e.target.value as BookingFields["project_type"],
+                    trade: e.target.value as FormFields["trade"],
                   }))
                 }
+                aria-invalid={Boolean(errors["trade"])}
+                aria-describedby={errors["trade"] ? "error-trade" : undefined}
                 className={cn(inputClass, "mt-2")}
               >
-                {projectTypes.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block type-small font-medium">
-              Approximate budget
-              <select
-                id="booking-budget"
-                value={fields.budget}
-                onChange={(e) =>
-                  setFields((f) => ({ ...f, budget: e.target.value as BookingFields["budget"] }))
-                }
-                className={cn(inputClass, "mt-2")}
-              >
-                {budgets.map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-            <fieldset>
-              <legend className="type-small font-medium">Preferred delivery time</legend>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {deliveryTimes.map((v) => (
-                  <PillButton
-                    key={v}
-                    type="button"
-                    size="sm"
-                    variant={fields.delivery_time === v ? "primary" : "secondary"}
-                    aria-pressed={fields.delivery_time === v}
-                    onClick={() => setFields((f) => ({ ...f, delivery_time: v }))}
-                  >
+                <option value="">Select your trade</option>
+                {trades.map((v) => (
+                  <option key={v} value={v}>
                     {v}
-                  </PillButton>
+                  </option>
                 ))}
-              </div>
-            </fieldset>
+              </select>
+              {errors["trade"] && (
+                <span id="error-trade" className="mt-1 block type-small text-destructive">
+                  {errors["trade"]}
+                </span>
+              )}
+            </label>
             <label className="block type-small font-medium">
               Message
               <textarea
@@ -556,7 +635,11 @@ export function BookingWidget({ plan = "", service = "" }: { plan?: string; serv
                 setSlot("");
                 setDay("");
                 setError("");
-                setFields({ ...defaultFields, ...bookingPreselection(plan, service) });
+                setFields({
+                  ...defaultFields,
+                  ...bookingPreselection(plan, service),
+                  trade: tradePreselection(trade, service),
+                });
                 goStep(1);
                 void refresh(Date.now());
               }}

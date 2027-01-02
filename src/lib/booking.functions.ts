@@ -7,6 +7,8 @@ import { bookingPayload, validSlot } from "./booking";
 import { MIN_FILL_MS } from "./contact-schema";
 import type { Database } from "@/integrations/supabase/types";
 
+type AvailabilityResult = { ok: true; taken: string[] } | { ok: false; error: string };
+
 export const takenBookingSlots = createServerFn({ method: "GET" })
   .validator(
     z
@@ -17,28 +19,59 @@ export const takenBookingSlots = createServerFn({ method: "GET" })
           new Date(d.end).getTime() - new Date(d.start).getTime() <= 33 * 86400_000,
       ),
   )
-  .handler(async ({ data }) => {
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
-    const url = process.env["SUPABASE_URL"];
-    if (!key || !url) throw new Error("Booking availability is temporarily unavailable.");
-    const client = createClient<Database>(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-      global: {
-        fetch: (input, init) => {
-          const headers = new Headers(init?.headers);
-          if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`)
-            headers.delete("Authorization");
-          headers.set("apikey", key);
-          return fetch(input, { ...init, headers });
+  .handler(async ({ data }): Promise<AvailabilityResult> => {
+    const key = (
+      process.env["SUPABASE_PUBLISHABLE_KEY"] ||
+      process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] ||
+      ""
+    ).trim();
+    const url = (process.env["SUPABASE_URL"] || process.env["VITE_SUPABASE_URL"] || "").trim();
+    if (!key || !url || url.includes("placeholder-project") || key.includes("placeholder")) {
+      console.error("[booking] availability unavailable: Supabase env vars missing.");
+      return {
+        ok: false,
+        error: "Could not load available times right now.",
+      };
+    }
+    try {
+      const client = createClient<Database>(url, key, {
+        auth: { persistSession: false, autoRefreshToken: false },
+        global: {
+          fetch: (input, init) => {
+            const headers = new Headers(init?.headers);
+            if (key.startsWith("sb_") && headers.get("Authorization") === `Bearer ${key}`)
+              headers.delete("Authorization");
+            headers.set("apikey", key);
+            return fetch(input, { ...init, headers });
+          },
         },
-      },
-    });
-    const result = await client.rpc("taken_booking_slots", {
-      range_start: data.start,
-      range_end: data.end,
-    });
-    if (result.error) throw new Error("Booking availability is temporarily unavailable.");
-    return (result.data ?? []).map((row) => row.slot_start);
+      });
+      const result = await client.rpc("taken_booking_slots", {
+        range_start: data.start,
+        range_end: data.end,
+      });
+      if (result.error) {
+        console.error(
+          "[booking] taken_booking_slots failed:",
+          result.error.code,
+          result.error.message,
+        );
+        return {
+          ok: false,
+          error: "Could not load available times right now.",
+        };
+      }
+      return {
+        ok: true,
+        taken: (result.data ?? []).map((row) => row.slot_start),
+      };
+    } catch (e) {
+      console.error("[booking] availability exception:", e instanceof Error ? e.message : e);
+      return {
+        ok: false,
+        error: "Could not load available times right now.",
+      };
+    }
   });
 
 type BookingResult =
@@ -52,7 +85,7 @@ export const submitBooking = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }): Promise<BookingResult> => {
     if (!data.valid) return { ok: false, error: "Please check the form and try again." };
-    const { website, rendered_at, ...fields } = data.value;
+    const { website, rendered_at, trade, ...fields } = data.value;
     const now = Date.now();
     if (website || now - rendered_at < MIN_FILL_MS || rendered_at > now)
       return { ok: false, error: "Please take a moment, then try again." };
@@ -79,9 +112,11 @@ export const submitBooking = createServerFn({ method: "POST" })
           error: "Too many requests from this connection. Please try again later.",
         };
       const slot_end = new Date(time + booking.slotMinutes * 60_000).toISOString();
+      // Store selected trade inside message so existing Supabase bookings schema stays valid without a migration.
+      const savedMessage = `Trade: ${trade}\n\n${fields.message}`;
       const { data: row, error } = await supabaseAdmin
         .from("bookings")
-        .insert({ ...fields, slot_end, phone: fields.phone || null })
+        .insert({ ...fields, message: savedMessage, slot_end, phone: fields.phone || null })
         .select("id,slot_start")
         .single();
       if (error?.code === "23505")
@@ -101,20 +136,20 @@ export const submitBooking = createServerFn({ method: "POST" })
           dateStyle: "full",
           timeStyle: "short",
         }).format(new Date(time));
-        const text = Object.entries(fields)
+        const text = Object.entries({ trade, ...fields })
           .map(([label, value]) => `${label.replace(/_/g, " ")}: ${value}`)
           .join("\n");
         const emails = [
           {
             to: site.email,
-            subject: `New call booking: ${fields.full_name}`,
+            subject: `New call booking (${trade}): ${fields.full_name}`,
             text,
             reply_to: fields.company_email,
           },
           {
             to: fields.company_email,
             subject: "You're booked in with Incodet",
-            text: `You're booked in\n${when} (${fields.visitor_timezone})\n${booking.meetingLabel}\nWe will email you a meeting link before the call.`,
+            text: `You're booked in\n${when} (${fields.visitor_timezone})\n${booking.meetingLabel}\nTrade: ${trade}\nWe will email you a meeting link before the call.`,
             reply_to: site.email,
           },
         ];
