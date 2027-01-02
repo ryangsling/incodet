@@ -1081,7 +1081,7 @@ const callCards = [
   },
   {
     title: "You pay for what you use",
-    body: "Growth includes 300 AI call minutes a month. Extra minutes are $0.35, only if used.",
+    body: "Website + AI Agent includes 300 AI call minutes a month. Extra minutes are $0.35/min, billed only if used.",
     ui: UsageUI,
   },
 ];
@@ -1338,7 +1338,9 @@ export function ClientPortalPreview() {
                 <div className="flex items-center justify-between gap-3 rounded-2xl bg-background p-4 sm:col-span-2">
                   <div>
                     <p className="type-small font-medium text-ink">INC-2026-002</p>
-                    <p className="type-small text-muted-foreground">Growth plan monthly fee</p>
+                    <p className="type-small text-muted-foreground">
+                      Website + AI Agent monthly fee
+                    </p>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className="type-small font-medium text-ink">$149</span>

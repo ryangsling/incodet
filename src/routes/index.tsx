@@ -1,5 +1,5 @@
 import { faqLd, organizationLd, seoHead, websiteLd } from "@/lib/seo";
-import { faq } from "@/content/faq";
+import { homeFaq } from "@/content/homeFaq";
 import { createFileRoute } from "@tanstack/react-router";
 import { Hero } from "@/components/site/Hero";
 import {
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () =>
     seoHead(title, description, "/", {
-      scripts: [...organizationLd(), websiteLd(), faqLd(faq)],
+      scripts: [...organizationLd(), websiteLd(), faqLd(homeFaq)],
     }),
   component: Index,
 });

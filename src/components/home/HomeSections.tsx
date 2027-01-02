@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { site } from "@/config/site";
-import { faq } from "@/content/faq";
+import { homeFaq } from "@/content/homeFaq";
 import { testimonials } from "@/content/testimonials";
 import { cn } from "@/lib/utils";
 import { HighlightTestimonialSection } from "./HighlightTestimonialSection";
@@ -64,8 +64,8 @@ export function WhoWeAre() {
 const facts = [
   { big: "24/7", label: "AI answers your calls" },
   { big: "1 to 2 weeks", label: "Starter websites launch" },
-  { big: "$149/month", label: "Growth plan" },
-  { big: "300 minutes", label: "AI calls included on Growth" },
+  { big: "$149/month", label: "No contract" },
+  { big: "300 minutes", label: "AI call minutes included" },
 ];
 
 export function FactsRow() {
@@ -361,7 +361,7 @@ export function Reviews() {
 
 /* 11. FAQ */
 export function Faq() {
-  if (!faq.length) return null;
+  if (!homeFaq.length) return null;
   return (
     <Section theme="soft">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
@@ -384,7 +384,7 @@ export function Faq() {
           </div>
         </Reveal>
         <Reveal delay={100}>
-          <Accordion items={faq.map((f) => ({ question: f.question, answer: f.answer }))} />
+          <Accordion items={homeFaq} />
         </Reveal>
       </div>
     </Section>
