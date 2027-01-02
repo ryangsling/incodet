@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Check,
   Hammer,
   Layers,
   MessageCircle,
@@ -11,8 +12,7 @@ import type { ReactNode } from "react";
 import { site } from "@/config/site";
 import { faq } from "@/content/faq";
 import { testimonials } from "@/content/testimonials";
-import { plansNote } from "@/content/plans";
-import { PlanCards } from "@/components/site/PlanCards";
+import { cn } from "@/lib/utils";
 import { HighlightTestimonialSection } from "./HighlightTestimonialSection";
 import { ServicePanels } from "@/components/site/ServicePanels";
 import { PillLink, pillButton } from "@/components/site/Button";
@@ -188,6 +188,60 @@ export function CaseStudiesPreview() {
 }
 
 /* 9. Plans */
+type HomePlanCard = {
+  id: string;
+  name: string;
+  price: string;
+  period?: string;
+  subline: string;
+  badge?: string;
+  featured?: boolean;
+  includes: string[];
+};
+
+const homePricingCards: HomePlanCard[] = [
+  {
+    id: "website",
+    name: "Website",
+    price: "$299",
+    period: "one time",
+    subline: "First 3 clients. Regular $399",
+    includes: [
+      "You own your website and domain",
+      "One free month of AI Agent with setup included",
+      "Optional website care for $49/mo",
+    ],
+  },
+  {
+    id: "ai-agent",
+    name: "AI Agent",
+    price: "$149/mo",
+    subline: "First 3 clients. Regular $199/mo",
+    includes: [
+      "24/7 call answering and website chat",
+      "300 call minutes per month",
+      "$149 one-time setup without a website purchase",
+    ],
+  },
+  {
+    id: "website-ai-agent",
+    name: "Website + AI Agent",
+    badge: "First month free",
+    featured: true,
+    price: "$299",
+    period: "one time",
+    subline: "First 3 clients. Regular $399",
+    includes: [
+      "$0 setup and one free month of AI Agent",
+      "Keep AI Agent for $149/mo for the first 3 clients, or $199/mo at the regular rate",
+      "Keep your website even if you cancel AI Agent",
+    ],
+  },
+];
+
+const homePricingNote =
+  "Scale, custom multi-location and integrations, from $1,500 setup, from $299/month. Extra call minutes $0.35/min, billed only if used.";
+
 export function PlansPreview() {
   return (
     <Section>
@@ -197,11 +251,80 @@ export function PlansPreview() {
         </h2>
         <p className="mt-4 type-small text-muted-foreground">All prices in USD.</p>
       </Reveal>
-      <div className="mt-12">
-        <PlanCards />
+      <div className="mt-12 grid gap-5 lg:grid-cols-3">
+        {homePricingCards.map((p, i) => {
+          const f = Boolean(p.featured);
+          return (
+            <Reveal key={p.id} delay={i * 80}>
+              <article
+                className={cn(
+                  "flex h-full flex-col rounded-card p-7 md:p-8",
+                  f ? "bg-dark text-on-dark-muted shadow-pill" : "border border-border bg-bg-soft",
+                )}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className={cn("type-h3", f && "text-on-dark")}>{p.name}</h3>
+                  {p.badge && (
+                    <span className="rounded-full bg-mint px-3 py-1 type-small font-medium text-mint-ink">
+                      {p.badge}
+                    </span>
+                  )}
+                </div>
+                <p
+                  className={cn(
+                    "mt-8 text-[40px] leading-none font-medium tracking-tight",
+                    f ? "text-on-dark" : "text-ink",
+                  )}
+                >
+                  {p.price}
+                  {p.period ? (
+                    <span
+                      className={cn(
+                        "ml-2 type-small font-normal",
+                        f ? "text-on-dark-muted" : "text-muted-foreground",
+                      )}
+                    >
+                      {p.period}
+                    </span>
+                  ) : null}
+                </p>
+                <p
+                  className={cn(
+                    "mt-3 type-small font-medium",
+                    f ? "text-on-dark" : "text-muted-foreground",
+                  )}
+                >
+                  {p.subline}
+                </p>
+                <ul className="mt-8 flex flex-1 flex-col gap-3">
+                  {p.includes.map((it) => (
+                    <li
+                      key={it}
+                      className={cn(
+                        "flex items-start gap-3 text-[16px]",
+                        f ? "text-on-dark" : "text-ink",
+                      )}
+                    >
+                      <Check aria-hidden className="mt-1 size-4 shrink-0" /> {it}
+                    </li>
+                  ))}
+                </ul>
+                <PillLink
+                  to="/booking"
+                  search={{ plan: p.id }}
+                  variant={f ? "primary-inverted" : "primary"}
+                  aria-label={`Book a Free Call, ${p.name} plan`}
+                  className="mt-8 w-full"
+                >
+                  Book a Free Call
+                </PillLink>
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
       <div className="mt-10 flex flex-col items-center gap-5 text-center">
-        <p className="max-w-2xl type-body">{plansNote}</p>
+        <p className="max-w-3xl type-small text-muted-foreground">{homePricingNote}</p>
         <PillLink to="/pricing" variant="secondary">
           See full pricing <ArrowRight aria-hidden className="size-4" />
         </PillLink>
